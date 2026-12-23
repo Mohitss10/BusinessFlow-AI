@@ -1,0 +1,1027 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — BusinessFlow AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d8ba529d19ca235===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101A19',
+        'on-background': '#E8E9E2',
+        'sidebar': '#182522',
+        'on-sidebar': '#E8E9E2',
+        'surface': '#202E2A',
+        'on-surface': '#E8E9E2',
+        'surface-elevated': '#263630',
+        'on-surface-elevated': '#E8E9E2',
+        'text-secondary': '#A4AEA7',
+        'border': '#34433D',
+        'primary': '#C6A66B',
+        'on-primary': '#101A19',
+        'primary-container': '#3B311E',
+        'on-primary-container': '#FFDEA5',
+        'secondary': '#78A994',
+        'on-secondary': '#101A19',
+        'secondary-container': '#1F4F3E',
+        'on-secondary-container': '#BAEED6',
+        'success': '#78B89A',
+        'on-success': '#101A19',
+        'success-container': '#19382C',
+        'on-success-container': '#BAEED6',
+        'warning': '#D8A85D',
+        'on-warning': '#101A19',
+        'warning-container': '#382914',
+        'on-warning-container': '#FFDEA5',
+        'danger': '#D47777',
+        'on-danger': '#101A19',
+        'danger-container': '#3D1D1D',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background text-on-background">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-background/80 z-40 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-50 w-[240px] min-h-screen bg-sidebar text-on-sidebar border-r border-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-border">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 11L14 15L20 7" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16 7H20V11" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar tracking-tight">BusinessFlow</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">AI</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-3 flex flex-col gap-1" aria-label="Workspace modules">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../customers/Customers.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-primary-container text-primary border border-primary/30 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">Tasks</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">AI Assistant</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-3 border-t border-border">
+        <div class="flex items-center gap-3 p-2 rounded hover:bg-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-lg shrink-0">
+            AM
+          </div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Alex Mercer</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Founder &amp; CEO</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">unfold_more</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Navigation Bar (Exact Shell Parity) -->
+      <header class="sticky top-0 z-30 h-16 bg-background border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-2 rounded bg-surface border border-border text-on-surface hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-text-secondary font-label text-label-sm">
+              <span>Workspace</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="text-primary">Orders</span>
+            </nav>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-background">Orders</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Global Search -->
+          <div class="relative hidden md:block w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search customers, orders, tasks..." aria-label="Global search" class="w-full pl-9 pr-12 py-2 rounded bg-surface border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-mono text-mono-sm absolute right-2.5 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+
+          <!-- Notification Bell + Dropdown -->
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-border text-on-surface hover:bg-surface-elevated hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+
+            <div id="notif-panel" hidden class="absolute right-0 mt-2 w-80 bg-surface-elevated border border-border rounded-lg shadow-xl p-4 z-50">
+              <div class="flex items-center justify-between pb-3 border-b border-border">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">Notifications</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-primary font-label text-label-sm">3 new</span>
+              </div>
+              <ul class="divide-y divide-border mt-2">
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">Order #ORD-8492 paid ($1,480.00)</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">8 minutes ago</p>
+                  </div>
+                </li>
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">AI Assistant flagged 2 renewal leads</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">42 minutes ago</p>
+                  </div>
+                </li>
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-warning mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">Q4 Tax Prep task due tomorrow</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">2 hours ago</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Avatar & Profile Dropdown -->
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-label="Account menu" aria-expanded="false" class="flex items-center gap-2 p-1 pr-2 rounded-full bg-surface border border-border hover:border-primary/50 transition-colors duration-state-change ease-state-change">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AM</div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary hidden sm:inline-block" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" hidden class="absolute right-0 mt-2 w-52 bg-surface-elevated border border-border rounded-lg shadow-xl py-1.5 z-50">
+              <div class="px-3.5 py-2 border-b border-border">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Alex Mercer</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">alex@northstar.io</p>
+              </div>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-on-surface-elevated hover:bg-surface">Personal Profile</a>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-on-surface-elevated hover:bg-surface">Account Settings</a>
+              <div class="border-t border-border my-1"></div>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-danger hover:bg-surface">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Orders Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-2xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section aria-label="Orders Page Header" class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Orders</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Track, manage and monitor all your business orders in one place.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-elevated text-on-surface-elevated border border-border font-label text-label-lg hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Export Orders</span>
+            </button>
+
+            <button id="open-create-order-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Order</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Order Statistics Cards -->
+        <section aria-label="Order Statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Total Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Total Orders</h2>
+              <div class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">2,846</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  +14.8%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">compared to last month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pending Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Pending Orders</h2>
+              <div class="w-9 h-9 rounded bg-warning-container text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hourglass_top</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">184</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_down</span>
+                  -5.2%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">compared to last month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Completed Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Completed Orders</h2>
+              <div class="w-9 h-9 rounded bg-success-container text-success flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">2,412</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  +18.4%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">compared to last month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Total Sales -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Total Sales</h2>
+              <div class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">$284,650</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  +12.6%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">compared to last month</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Orders Directory Container -->
+        <section aria-label="Orders Management Table" class="bg-surface border border-border rounded-lg flex flex-col">
+
+          <!-- Order Filter Toolbar -->
+          <div class="p-4 lg:p-5 border-b border-border flex flex-col gap-3">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <!-- Search by order ID or customer name -->
+              <div class="relative flex-1 min-w-0 max-w-md">
+                <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="order-search" type="search" placeholder="Search by order ID or customer name..." aria-label="Search orders" class="w-full pl-9 pr-4 py-2 rounded bg-background border border-border text-body-md text-on-background placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <!-- Dropdown Filters & View Toggle -->
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="order-status-filter" aria-label="Filter by order status" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Processing">Processing</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <select id="payment-status-filter" aria-label="Filter by payment status" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">All Payments</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Failed">Failed</option>
+                  <option value="Refunded">Refunded</option>
+                </select>
+
+                <select id="date-range-filter" aria-label="Filter by date range" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">Last 30 Days</option>
+                  <option value="today">Today</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="90d">Last 90 Days</option>
+                </select>
+
+                <!-- Grid / List View Toggle -->
+                <div class="inline-flex items-center bg-background border border-border rounded p-1" role="group" aria-label="View mode">
+                  <button id="view-list-btn" type="button" aria-label="List view" aria-pressed="true" class="p-1.5 rounded-sm bg-surface-elevated text-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                  </button>
+                  <button id="view-grid-btn" type="button" aria-label="Grid view" aria-pressed="false" class="p-1.5 rounded-sm text-text-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filter Bar -->
+            <div id="active-filters-bar" hidden class="flex items-center justify-between gap-2 pt-2 border-t border-border/60">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Active filters:</span>
+                <span id="active-filter-summary" data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-primary font-label text-label-sm"></span>
+              </div>
+              <button id="reset-filters-btn" type="button" class="text-primary font-label text-label-md hover:underline">Clear all</button>
+            </div>
+          </div>
+
+          <!-- Desktop / Tablet Orders Table -->
+          <div id="orders-table-view" class="hidden md:block w-full overflow-x-auto">
+            <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-surface-elevated/60">
+                    <th scope="col" class="py-3.5 px-4 w-10">
+                      <input id="select-all-orders" type="checkbox" aria-label="Select all orders" class="rounded border-border bg-background text-primary focus:ring-primary">
+                    </th>
+                    <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Order ID</span></th>
+                    <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Customer</span></th>
+                    <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Order Date</span></th>
+                    <th scope="col" class="py-3.5 px-4 text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Items</span></th>
+                    <th scope="col" class="py-3.5 px-4 text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Total Amount</span></th>
+                    <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Payment</span></th>
+                    <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Order Status</span></th>
+                    <th scope="col" class="py-3.5 px-4 text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body" class="divide-y divide-border">
+                  <!-- Populated by inline script -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Mobile Cards & Desktop Grid View -->
+          <div id="orders-grid-view" class="md:hidden p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- Populated by inline script -->
+          </div>
+
+          <!-- Empty State (hidden unless filter yields 0 results) -->
+          <div id="orders-empty-state" hidden class="p-12 flex flex-col items-center justify-center text-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-surface-elevated border border-border flex items-center justify-center text-text-secondary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No matching orders</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-sm">Try adjusting your search query or clearing your active status and payment filters.</p>
+            <button id="empty-reset-btn" type="button" class="mt-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Reset Filters</button>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="p-4 lg:px-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="orders-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Showing 1–8 of 2,846 orders</p>
+            <div class="flex items-center gap-2">
+              <button type="button" disabled class="px-3 py-1.5 rounded bg-surface-elevated border border-border text-text-secondary font-label text-label-md opacity-40 cursor-not-allowed">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-primary-container border border-primary/40 text-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-elevated border border-border text-on-surface hover:border-primary/50 font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-elevated border border-border text-on-surface hover:border-primary/50 font-label text-label-md tabular-nums">3</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-elevated border border-border text-on-surface hover:border-primary/50 font-label text-label-md">Next</button>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ORDER DETAILS DRAWER -->
+  <div id="order-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-background/75 flex justify-end">
+    <aside id="order-drawer" aria-label="Order Details" class="w-full max-w-lg bg-sidebar border-l border-border min-h-screen flex flex-col justify-between overflow-y-auto shadow-2xl">
+      <div class="p-6 flex flex-col gap-6">
+        <!-- Order Header -->
+        <header class="flex items-start justify-between gap-4 pb-5 border-b border-border">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 id="drawer-order-id" data-design-text-token="headline-md" class="font-mono text-headline-md text-primary">#ORD-8492</h2>
+              <span id="drawer-order-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Delivered</span>
+            </div>
+            <p id="drawer-order-date" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums mt-1">Placed Dec 23, 2026 at 09:14 AM</p>
+          </div>
+          <button id="close-drawer-btn" type="button" aria-label="Close order details" class="p-1.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Customer Information -->
+        <section class="flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase tracking-wider">Customer Information</h3>
+          <div class="bg-surface border border-border rounded-lg p-4 flex items-center gap-3.5">
+            <div id="drawer-cust-avatar" class="w-11 h-11 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-lg shrink-0">ER</div>
+            <div class="min-w-0 flex-1">
+              <p id="drawer-cust-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Elena Rostova</p>
+              <p id="drawer-cust-email" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">elena@northstarlabs.io</p>
+              <p id="drawer-cust-phone" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">+1 (415) 890-3412</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Order Items -->
+        <section class="flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase tracking-wider">Order Items</h3>
+          <ul id="drawer-items-list" class="bg-surface border border-border rounded-lg divide-y divide-border">
+            <li class="p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded bg-surface-elevated border border-border flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">BusinessFlow Enterprise Seat</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">SKU: BF-ENT-01 · Qty 2 × $590.00</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums shrink-0">$1,180.00</span>
+            </li>
+            <li class="p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded bg-surface-elevated border border-border flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Priority Onboarding Package</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">SKU: BF-ONB-04 · Qty 1 × $300.00</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums shrink-0">$300.00</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Payment Summary & Payment Info -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-surface border border-border rounded-lg p-4 flex flex-col gap-2">
+            <h4 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Payment Summary</h4>
+            <div class="flex justify-between text-body-sm text-text-secondary"><span>Subtotal</span><span id="drawer-subtotal" class="tabular-nums text-on-surface">$1,480.00</span></div>
+            <div class="flex justify-between text-body-sm text-text-secondary"><span>Discount</span><span class="tabular-nums text-success">-$0.00</span></div>
+            <div class="flex justify-between text-body-sm text-text-secondary"><span>Tax (0%)</span><span class="tabular-nums text-on-surface">$0.00</span></div>
+            <div class="flex justify-between text-body-sm text-text-secondary"><span>Shipping</span><span class="tabular-nums text-on-surface">$0.00</span></div>
+            <div class="pt-2 border-t border-border flex justify-between font-label text-label-lg text-on-surface">
+              <span>Final Total</span><span id="drawer-final-total" class="tabular-nums text-primary">$1,480.00</span>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg p-4 flex flex-col justify-between gap-2">
+            <h4 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Payment Information</h4>
+            <div class="flex flex-col gap-1.5">
+              <p class="text-body-sm text-text-secondary">Method: <span id="drawer-pay-method" class="text-on-surface">Stripe Corporate</span></p>
+              <p class="text-body-sm text-text-secondary">Txn ID: <span id="drawer-txn-id" class="font-mono text-mono-sm text-primary">TXN-994821</span></p>
+              <p class="text-body-sm text-text-secondary">Status: <span id="drawer-pay-status" class="text-success font-label">Paid</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Order Timeline -->
+        <section class="flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase tracking-wider">Order Timeline</h3>
+          <ol class="bg-surface border border-border rounded-lg p-4 flex flex-col gap-3">
+            <li class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+              <div class="flex-1 flex justify-between gap-2"><span class="text-body-sm text-on-surface">Order delivered</span><span class="text-body-sm text-text-secondary tabular-nums">Dec 23, 11:40 AM</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+              <div class="flex-1 flex justify-between gap-2"><span class="text-body-sm text-on-surface">Order shipped</span><span class="text-body-sm text-text-secondary tabular-nums">Dec 23, 10:15 AM</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+              <div class="flex-1 flex justify-between gap-2"><span class="text-body-sm text-on-surface">Processing started</span><span class="text-body-sm text-text-secondary tabular-nums">Dec 23, 09:20 AM</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+              <div class="flex-1 flex justify-between gap-2"><span class="text-body-sm text-on-surface">Payment confirmed</span><span class="text-body-sm text-text-secondary tabular-nums">Dec 23, 09:15 AM</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+              <div class="flex-1 flex justify-between gap-2"><span class="text-body-sm text-on-surface">Order placed</span><span class="text-body-sm text-text-secondary tabular-nums">Dec 23, 09:14 AM</span></div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <footer class="p-5 border-t border-border bg-surface flex items-center justify-between gap-3">
+        <button id="drawer-cancel-order-btn" type="button" class="px-4 py-2 rounded bg-danger-container border border-danger/40 text-on-danger-container font-label text-label-lg hover:opacity-90">Cancel Order</button>
+        <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Edit Order</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- CREATE ORDER MODAL -->
+  <div id="create-order-modal" hidden role="dialog" aria-modal="true" aria-labelledby="create-order-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+    <div class="w-full max-w-2xl bg-surface-elevated border border-border rounded-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <header class="px-6 py-4 border-b border-border flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="create-order-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-elevated">Create Order</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Assemble customer, line items, and payment terms.</p>
+        </div>
+        <button id="close-create-modal-x" type="button" aria-label="Close modal" class="p-1.5 rounded text-text-secondary hover:text-on-surface hover:bg-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="create-order-form" class="p-6 flex flex-col gap-5 overflow-y-auto">
+        <!-- Customer Selection -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label for="order-customer-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Select Customer</label>
+            <button type="button" class="text-primary font-label text-label-sm hover:underline">+ Add new customer</button>
+          </div>
+          <select id="order-customer-select" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Elena Rostova|elena@northstarlabs.io">Elena Rostova — Northstar Labs</option>
+            <option value="Marcus Vance|m.vance@vanguardstudio.co">Marcus Vance — Vanguard Studio</option>
+            <option value="Clara Lindqvist|clara@ateliernordic.com">Clara Lindqvist — Atelier Nordic</option>
+            <option value="Nadia Patel|nadia@meridianhealth.org">Nadia Patel — Meridian Health</option>
+          </select>
+        </div>
+
+        <!-- Product Line Items -->
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Products</span>
+            <button id="add-line-item-btn" type="button" class="inline-flex items-center gap-1 text-primary font-label text-label-sm hover:underline">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>Add more products
+            </button>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-6">
+              <select id="order-product-select" aria-label="Product" class="w-full rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="590">BusinessFlow Enterprise Seat ($590)</option>
+                <option value="290">Growth Workspace Plan ($290)</option>
+                <option value="300">Priority Onboarding Pack ($300)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3 flex items-center gap-2">
+              <button type="button" id="qty-minus" aria-label="Decrease quantity" class="w-8 h-8 rounded bg-background border border-border text-on-surface hover:border-primary">-</button>
+              <input id="order-qty" type="number" min="1" value="2" aria-label="Quantity" class="w-14 text-center rounded bg-background border border-border py-1.5 text-body-md text-on-background tabular-nums">
+              <button type="button" id="qty-plus" aria-label="Increase quantity" class="w-8 h-8 rounded bg-background border border-border text-on-surface hover:border-primary">+</button>
+            </div>
+            <div class="sm:col-span-3 text-right">
+              <span id="line-subtotal" class="font-label text-label-lg text-on-surface tabular-nums">$1,180.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Adjustments -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="order-discount" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Discount ($)</label>
+            <input id="order-discount" type="number" min="0" value="0" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background tabular-nums focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="order-tax" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Tax ($)</label>
+            <input id="order-tax" type="number" min="0" value="0" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background tabular-nums focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="order-shipping" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Shipping ($)</label>
+            <input id="order-shipping" type="number" min="0" value="0" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background tabular-nums focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- Payment & Notes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="order-pay-status" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Payment Status</label>
+            <select id="order-pay-status" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="order-pay-method" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Payment Method</label>
+            <select id="order-pay-method" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Stripe Corporate">Stripe Corporate</option>
+              <option value="ACH Bank Transfer">ACH Bank Transfer</option>
+              <option value="Invoice Net-30">Invoice Net-30</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="order-notes" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-elevated">Order Notes</label>
+          <textarea id="order-notes" rows="2" placeholder="Delivery instructions or billing reference..." class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-surface border border-border flex items-center justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary">Calculated Order Total</span>
+          <span id="create-order-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">$1,180.00</span>
+        </div>
+
+        <footer class="pt-4 border-t border-border flex items-center justify-end gap-3">
+          <button id="cancel-create-modal-btn" type="button" class="px-4 py-2 rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:border-primary/50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Create Order</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- CANCEL ORDER CONFIRMATION DIALOG -->
+  <div id="cancel-confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="cancel-confirm-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+    <div class="w-full max-w-md bg-surface-elevated border border-border rounded-xl p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
+        </div>
+        <div>
+          <h2 id="cancel-confirm-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">Cancel Order?</h2>
+          <p id="cancel-confirm-desc" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-1">Are you sure you want to cancel this order? Any pending fulfillment will be halted.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="keep-order-btn" type="button" class="px-4 py-2 rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:border-primary/50">Keep Order</button>
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded bg-danger text-on-danger font-label text-label-lg hover:opacity-90">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST NOTIFICATION -->
+  <div id="success-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-surface-elevated border border-success/50 rounded-lg px-4 py-3 shadow-xl flex items-center gap-3">
+    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Order created successfully</span>
+  </div>
+
+  <script>
+    (function () {
+      var orders = [
+        { id: 'ORD-8492', initials: 'ER', customer: 'Elena Rostova', email: 'elena@northstarlabs.io', phone: '+1 (415) 890-3412', date: 'Dec 23, 2026', items: 3, amount: '$1,480.00', payment: 'Paid', status: 'Delivered', method: 'Stripe Corporate', txn: 'TXN-994821', range: 'today' },
+        { id: 'ORD-8491', initials: 'MV', customer: 'Marcus Vance', email: 'm.vance@vanguardstudio.co', phone: '+1 (212) 643-1980', date: 'Dec 22, 2026', items: 5, amount: '$3,250.00', payment: 'Pending', status: 'Processing', method: 'Invoice Net-30', txn: 'TXN-994810', range: '7d' },
+        { id: 'ORD-8490', initials: 'CL', customer: 'Clara Lindqvist', email: 'clara@ateliernordic.com', phone: '+1 (312) 555-0148', date: 'Dec 22, 2026', items: 2, amount: '$920.00', payment: 'Paid', status: 'Shipped', method: 'Stripe Corporate', txn: 'TXN-994798', range: '7d' },
+        { id: 'ORD-8489', initials: 'DB', customer: 'Devon Brooks', email: 'devon@solisco.io', phone: '+1 (646) 555-0175', date: 'Dec 21, 2026', items: 1, amount: '$450.00', payment: 'Refunded', status: 'Cancelled', method: 'Stripe Corporate', txn: 'TXN-994750', range: '7d' },
+        { id: 'ORD-8488', initials: 'NP', customer: 'Nadia Patel', email: 'nadia@meridianhealth.org', phone: '+1 (617) 555-0183', date: 'Dec 19, 2026', items: 8, amount: '$4,890.00', payment: 'Paid', status: 'Delivered', method: 'ACH Bank Transfer', txn: 'TXN-994712', range: '7d' },
+        { id: 'ORD-8487', initials: 'SK', customer: 'Sora Takahashi', email: 'sora@kurokawa.design', phone: '+1 (206) 555-0119', date: 'Dec 16, 2026', items: 2, amount: '$640.00', payment: 'Paid', status: 'Delivered', method: 'Stripe Corporate', txn: 'TXN-994684', range: '30d' },
+        { id: 'ORD-8486', initials: 'LW', customer: 'Lucas Weber', email: 'lucas@weberconsulting.de', phone: '+1 (512) 555-0164', date: 'Dec 12, 2026', items: 1, amount: '$290.00', payment: 'Failed', status: 'Pending', method: 'Stripe Corporate', txn: 'TXN-994620', range: '30d' },
+        { id: 'ORD-8485', initials: 'GH', customer: 'Grace Holloway', email: 'grace@oakridgepartners.com', phone: '+1 (404) 555-0131', date: 'Dec 04, 2026', items: 4, amount: '$2,160.00', payment: 'Paid', status: 'Delivered', method: 'ACH Bank Transfer', txn: 'TXN-994511', range: '30d' }
+      ];
+
+      var selectedOrderId = null;
+      var tbody = document.getElementById('orders-table-body');
+      var gridView = document.getElementById('orders-grid-view');
+      var tableView = document.getElementById('orders-table-view');
+      var emptyState = document.getElementById('orders-empty-state');
+      var searchInput = document.getElementById('order-search');
+      var statusFilter = document.getElementById('order-status-filter');
+      var paymentFilter = document.getElementById('payment-status-filter');
+      var dateFilter = document.getElementById('date-range-filter');
+      var countLabel = document.getElementById('orders-count-label');
+      var activeBar = document.getElementById('active-filters-bar');
+      var activeSummary = document.getElementById('active-filter-summary');
+
+      function orderBadge(status) {
+        if (status === 'Delivered') return '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Delivered</span>';
+        if (status === 'Shipped') return '<span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Shipped</span>';
+        if (status === 'Processing') return '<span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Processing</span>';
+        if (status === 'Pending') return '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Pending</span>';
+        return '<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-danger"></span>Cancelled</span>';
+      }
+
+      function paymentBadge(payment) {
+        if (payment === 'Paid') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Paid</span>';
+        if (payment === 'Pending') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>';
+        if (payment === 'Failed') return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-danger-container text-on-danger-container font-label text-label-sm">Failed</span>';
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-elevated text-text-secondary border border-border font-label text-label-sm">Refunded</span>';
+      }
+
+      function renderOrders() {
+        var q = searchInput.value.toLowerCase().trim();
+        var st = statusFilter.value;
+        var py = paymentFilter.value;
+        var dt = dateFilter.value;
+
+        var activeParts = [];
+        if (q) activeParts.push('Search: "' + q + '"');
+        if (st !== 'all') activeParts.push('Status: ' + st);
+        if (py !== 'all') activeParts.push('Payment: ' + py);
+        if (activeParts.length) {
+          activeBar.hidden = false;
+          activeSummary.textContent = activeParts.join(' · ');
+        } else {
+          activeBar.hidden = true;
+        }
+
+        var filtered = orders.filter(function (o) {
+          var mq = !q || o.id.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q) || o.email.toLowerCase().includes(q);
+          var ms = st === 'all' || o.status === st;
+          var mp = py === 'all' || o.payment === py;
+          var md = dt === 'all' || o.range === dt || (dt === '7d' && o.range === 'today') || (dt === '30d' && (o.range === 'today' || o.range === '7d' || o.range === '30d')) || dt === '90d';
+          return mq && ms && mp && md;
+        });
+
+        emptyState.hidden = filtered.length > 0;
+        countLabel.textContent = filtered.length === orders.length ? 'Showing 1–8 of 2,846 orders' : 'Showing ' + filtered.length + ' matching orders';
+
+        tbody.innerHTML = filtered.map(function (o) {
+          return '<tr data-order-id="' + o.id + '" class="hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change cursor-pointer">' +
+            '<td class="py-3.5 px-4" onclick="event.stopPropagation()"><input type="checkbox" aria-label="Select ' + o.id + '" class="row-checkbox rounded border-border bg-background text-primary focus:ring-primary"></td>' +
+            '<td class="py-3.5 px-4"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#' + o.id + '</span></td>' +
+            '<td class="py-3.5 px-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-sm shrink-0">' + o.initials + '</div><div class="min-w-0"><p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">' + o.customer + '</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">' + o.email + '</p></div></div></td>' +
+            '<td class="py-3.5 px-4"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums whitespace-nowrap">' + o.date + '</span></td>' +
+            '<td class="py-3.5 px-4 text-right"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">' + o.items + '</span></td>' +
+            '<td class="py-3.5 px-4 text-right"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">' + o.amount + '</span></td>' +
+            '<td class="py-3.5 px-4">' + paymentBadge(o.payment) + '</td>' +
+            '<td class="py-3.5 px-4">' + orderBadge(o.status) + '</td>' +
+            '<td class="py-3.5 px-4 text-right" onclick="event.stopPropagation()"><button type="button" data-order-id="' + o.id + '" aria-label="View ' + o.id + '" class="p-1.5 rounded text-text-secondary hover:text-primary hover:bg-surface-elevated"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span></button></td>' +
+          '</tr>';
+        }).join('');
+
+        gridView.innerHTML = filtered.map(function (o) {
+          return '<article data-order-id="' + o.id + '" class="bg-background border border-border rounded-lg p-4 flex flex-col justify-between gap-3 hover:border-primary/50 transition-colors cursor-pointer">' +
+            '<header class="flex items-center justify-between gap-2"><span class="font-mono text-mono-sm text-primary">#' + o.id + '</span>' + orderBadge(o.status) + '</header>' +
+            '<div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-sm shrink-0">' + o.initials + '</div><div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">' + o.customer + '</p><p class="font-body text-body-sm text-text-secondary tabular-nums">' + o.date + ' · ' + o.items + ' items</p></div></div>' +
+            '<footer class="pt-3 border-t border-border flex items-center justify-between">' + paymentBadge(o.payment) + '<span class="font-label text-label-lg text-on-surface tabular-nums">' + o.amount + '</span></footer>' +
+          '</article>';
+        }).join('');
+
+        document.querySelectorAll('[data-order-id]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openOrderDrawer(el.getAttribute('data-order-id'));
+          });
+        });
+      }
+
+      var drawerBackdrop = document.getElementById('order-drawer-backdrop');
+      function openOrderDrawer(orderId) {
+        var o = orders.find(function (item) { return item.id === orderId; });
+        if (!o) return;
+        selectedOrderId = o.id;
+        document.getElementById('drawer-order-id').textContent = '#' + o.id;
+        document.getElementById('drawer-order-status').textContent = o.status;
+        document.getElementById('drawer-order-date').textContent = 'Placed ' + o.date;
+        document.getElementById('drawer-cust-avatar').textContent = o.initials;
+        document.getElementById('drawer-cust-name').textContent = o.customer;
+        document.getElementById('drawer-cust-email').textContent = o.email;
+        document.getElementById('drawer-cust-phone').textContent = o.phone;
+        document.getElementById('drawer-subtotal').textContent = o.amount;
+        document.getElementById('drawer-final-total').textContent = o.amount;
+        document.getElementById('drawer-pay-method').textContent = o.method;
+        document.getElementById('drawer-txn-id').textContent = o.txn;
+        document.getElementById('drawer-pay-status').textContent = o.payment;
+        drawerBackdrop.hidden = false;
+      }
+      function closeOrderDrawer() { drawerBackdrop.hidden = true; }
+      document.getElementById('close-drawer-btn').addEventListener('click', closeOrderDrawer);
+      drawerBackdrop.addEventListener('click', function (e) { if (e.target === drawerBackdrop) closeOrderDrawer(); });
+
+      // Cancel Order Confirmation
+      var confirmModal = document.getElementById('cancel-confirm-modal');
+      document.getElementById('drawer-cancel-order-btn').addEventListener('click', function () {
+        document.getElementById('cancel-confirm-desc').textContent = 'Are you sure you want to cancel #' + selectedOrderId + '? Any pending fulfillment will be halted.';
+        confirmModal.hidden = false;
+      });
+      document.getElementById('keep-order-btn').addEventListener('click', function () { confirmModal.hidden = true; });
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () {
+        var o = orders.find(function (item) { return item.id === selectedOrderId; });
+        if (o) o.status = 'Cancelled';
+        confirmModal.hidden = true;
+        closeOrderDrawer();
+        renderOrders();
+        showToast('Order #' + selectedOrderId + ' cancelled');
+      });
+
+      // Toast
+      var toast = document.getElementById('success-toast');
+      function showToast(msg) {
+        document.getElementById('toast-message').textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 3200);
+      }
+
+      // Create Order Modal & Live Calculation
+      var createModal = document.getElementById('create-order-modal');
+      var prodSelect = document.getElementById('order-product-select');
+      var qtyInput = document.getElementById('order-qty');
+      var discInput = document.getElementById('order-discount');
+      var taxInput = document.getElementById('order-tax');
+      var shipInput = document.getElementById('order-shipping');
+
+      function updateCreateTotal() {
+        var unit = Number(prodSelect.value || 0);
+        var qty = Math.max(1, Number(qtyInput.value || 1));
+        var sub = unit * qty;
+        var total = Math.max(0, sub - Number(discInput.value || 0) + Number(taxInput.value || 0) + Number(shipInput.value || 0));
+        document.getElementById('line-subtotal').textContent = '$' + sub.toLocaleString('en-US', { minimumFractionDigits: 2 });
+        document.getElementById('create-order-total').textContent = '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      }
+
+      [prodSelect, qtyInput, discInput, taxInput, shipInput].forEach(function (el) {
+        el.addEventListener('input', updateCreateTotal);
+      });
+      document.getElementById('qty-minus').addEventListener('click', function () {
+        qtyInput.value = Math.max(1, Number(qtyInput.value) - 1);
+        updateCreateTotal();
+      });
+      document.getElementById('qty-plus').addEventListener('click', function () {
+        qtyInput.value = Number(qtyInput.value) + 1;
+        updateCreateTotal();
+      });
+
+      document.getElementById('open-create-order-btn').addEventListener('click', function () { createModal.hidden = false; });
+      document.getElementById('close-create-modal-x').addEventListener('click', function () { createModal.hidden = true; });
+      document.getElementById('cancel-create-modal-btn').addEventListener('click', function () { createModal.hidden = true; });
+      document.getElementById('create-order-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var custParts = document.getElementById('order-customer-select').value.split('|');
+        var name = custParts[0];
+        var email = custParts[1];
+        var initials = name.split(' ').map(function (p) { return p[0]; }).join('').slice(0, 2);
+        var newId = 'ORD-' + (8493 + orders.length - 8);
+        orders.unshift({
+          id: newId,
+          initials: initials,
+          customer: name,
+          email: email,
+          phone: '+1 (415) 555-0190',
+          date: 'Dec 23, 2026',
+          items: Number(qtyInput.value || 1),
+          amount: document.getElementById('create-order-total').textContent,
+          payment: document.getElementById('order-pay-status').value,
+          status: 'Pending',
+          method: document.getElementById('order-pay-method').value,
+          txn: 'TXN-' + Math.floor(100000 + Math.random() * 900000),
+          range: 'today'
+        });
+        createModal.hidden = true;
+        renderOrders();
+        showToast('Order #' + newId + ' created successfully');
+      });
+
+      // View Mode Toggle (desktop)
+      var listBtn = document.getElementById('view-list-btn');
+      var gridBtn = document.getElementById('view-grid-btn');
+      listBtn.addEventListener('click', function () {
+        tableView.classList.remove('md:hidden');
+        tableView.classList.add('md:block');
+        gridView.classList.add('md:hidden');
+        listBtn.classList.add('bg-surface-elevated', 'text-primary');
+        gridBtn.classList.remove('bg-surface-elevated', 'text-primary');
+      });
+      gridBtn.addEventListener('click', function () {
+        tableView.classList.add('md:hidden');
+        tableView.classList.remove('md:block');
+        gridView.classList.remove('md:hidden');
+        gridBtn.classList.add('bg-surface-elevated', 'text-primary');
+        listBtn.classList.remove('bg-surface-elevated', 'text-primary');
+      });
+
+      function resetAllFilters() {
+        searchInput.value = '';
+        statusFilter.value = 'all';
+        paymentFilter.value = 'all';
+        dateFilter.value = 'all';
+        renderOrders();
+      }
+      [searchInput, statusFilter, paymentFilter, dateFilter].forEach(function (el) { el.addEventListener('input', renderOrders); });
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+      document.getElementById('select-all-orders').addEventListener('change', function (e) {
+        document.querySelectorAll('.row-checkbox').forEach(function (cb) { cb.checked = e.target.checked; });
+      });
+
+      // Sidebar & Header Dropdowns
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      document.getElementById('close-sidebar-btn').addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+
+      var notifBtn = document.getElementById('notif-btn');
+      var notifPanel = document.getElementById('notif-panel');
+      var profileBtn = document.getElementById('profile-btn');
+      var profileMenu = document.getElementById('profile-menu');
+      notifBtn.addEventListener('click', function (e) { e.stopPropagation(); notifPanel.hidden = !notifPanel.hidden; profileMenu.hidden = true; });
+      profileBtn.addEventListener('click', function (e) { e.stopPropagation(); profileMenu.hidden = !profileMenu.hidden; notifPanel.hidden = true; });
+      document.addEventListener('click', function () { notifPanel.hidden = true; profileMenu.hidden = true; });
+
+      renderOrders();
+      updateCreateTotal();
+    })();
+  </script>
+
+
+</body></html>

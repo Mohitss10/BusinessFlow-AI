@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — BusinessFlow AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d8ba529d19ca235===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101A19',
+        'on-background': '#E8E9E2',
+        'sidebar': '#182522',
+        'on-sidebar': '#E8E9E2',
+        'surface': '#202E2A',
+        'on-surface': '#E8E9E2',
+        'surface-elevated': '#263630',
+        'on-surface-elevated': '#E8E9E2',
+        'text-secondary': '#A4AEA7',
+        'border': '#34433D',
+        'primary': '#C6A66B',
+        'on-primary': '#101A19',
+        'primary-container': '#3B311E',
+        'on-primary-container': '#FFDEA5',
+        'secondary': '#78A994',
+        'on-secondary': '#101A19',
+        'secondary-container': '#1F4F3E',
+        'on-secondary-container': '#BAEED6',
+        'success': '#78B89A',
+        'on-success': '#101A19',
+        'success-container': '#19382C',
+        'on-success-container': '#BAEED6',
+        'warning': '#D8A85D',
+        'on-warning': '#101A19',
+        'warning-container': '#382914',
+        'on-warning-container': '#FFDEA5',
+        'danger': '#D47777',
+        'on-danger': '#101A19',
+        'danger-container': '#3D1D1D',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-background">
+
+    <!-- Left Section: Branding & Abstract Analytics Illustration (Tablet & Desktop) -->
+    <section aria-label="BusinessFlow AI Overview" class="hidden md:flex flex-col justify-between bg-sidebar border-b lg:border-b-0 lg:border-r border-border p-8 lg:p-12">
+      <div class="flex flex-col gap-8 max-w-lg mx-auto lg:mx-0 w-full">
+        <!-- Brand Logo -->
+        <a href="../overview-dashboard/OverviewDashboard.html" class="inline-flex items-center gap-2.5 self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-9 h-9 rounded-lg bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16 7H20V11" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar tracking-tight">BusinessFlow</span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">AI</span>
+          </div>
+        </a>
+
+        <!-- Heading & Subtitle -->
+        <div class="flex flex-col gap-3">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-sidebar text-balance">Your business. One intelligent workspace.</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">Manage customers, orders, tasks and business performance with the power of AI.</p>
+        </div>
+
+        <!-- Abstract Business Analytics Illustration -->
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Monthly Revenue Trajectory</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+18.6%</span>
+          </div>
+          <svg viewBox="0 0 420 140" class="w-full h-28 lg:h-36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="authChartFill" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C6A66B" stop-opacity="0.24"></stop>
+                <stop offset="100%" stop-color="#C6A66B" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="35" x2="420" y2="35" stroke="#34433D" stroke-dasharray="4 4"></line>
+            <line x1="0" y1="75" x2="420" y2="75" stroke="#34433D" stroke-dasharray="4 4"></line>
+            <line x1="0" y1="115" x2="420" y2="115" stroke="#34433D" stroke-dasharray="4 4"></line>
+            <path d="M10 112 C 70 105, 110 88, 165 82 C 220 76, 260 48, 315 44 C 355 41, 385 26, 410 18 L 410 130 L 10 130 Z" fill="url(#authChartFill)"></path>
+            <path d="M10 118 C 75 114, 125 98, 180 94 C 235 90, 285 74, 340 68 C 370 65, 395 56, 410 52" stroke="#78A994" stroke-width="2" stroke-dasharray="5 4"></path>
+            <path d="M10 112 C 70 105, 110 88, 165 82 C 220 76, 260 48, 315 44 C 355 41, 385 26, 410 18" stroke="#C6A66B" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="165" cy="82" r="4" fill="#101A19" stroke="#C6A66B" stroke-width="2"></circle>
+            <circle cx="315" cy="44" r="4" fill="#101A19" stroke="#C6A66B" stroke-width="2"></circle>
+            <circle cx="410" cy="18" r="5" fill="#C6A66B"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Three Feature Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 max-w-lg mx-auto lg:mx-0 w-full pt-8">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">Intelligent Business Insights</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">Smarter Customer Management</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-surface border border-border text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">Connected Team Collaboration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Section: Login Form -->
+    <main class="flex flex-col items-center justify-center p-gutter-lg sm:p-gutter-2xl">
+      <div class="w-full max-w-md flex flex-col gap-6">
+
+        <!-- Compact Mobile Logo -->
+        <div class="flex md:hidden items-center justify-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16 7H20V11" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-background">BusinessFlow</span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">AI</span>
+        </div>
+
+        <!-- Login Card -->
+        <div class="bg-surface border border-border rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-1.5">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Welcome Back</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Sign in to continue to your workspace.</p>
+          </div>
+
+          <!-- Form Error Banner -->
+          <div id="login-error-banner" hidden role="alert" class="p-3.5 rounded-lg bg-danger-container/50 border border-danger/40 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-danger mt-0.5 shrink-0" aria-hidden="true">error</span>
+            <p id="login-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-danger-container">Invalid email or password. Please check your credentials and try again.</p>
+          </div>
+
+          <form id="login-form" novalidate class="flex flex-col gap-4">
+            <!-- Email Address -->
+            <div class="flex flex-col gap-1.5">
+              <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Address</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="login-email" type="email" value="alex@northstar.io" placeholder="name@company.com" required class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-background border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+              </div>
+              <p id="login-email-err" hidden class="font-body text-body-sm text-danger">Please enter a valid email address.</p>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="login-password" type="password" value="••••••••••••" placeholder="Enter your password" required class="w-full pl-10 pr-11 py-2.5 rounded-lg bg-background border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+                <button type="button" id="toggle-login-pw" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-text-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="login-pw-err" hidden class="font-body text-body-sm text-danger">Password is required.</p>
+            </div>
+
+            <!-- Remember Me + Forgot Password -->
+            <div class="flex items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded bg-background border-border text-primary focus:ring-primary focus:ring-offset-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Remember me</span>
+              </label>
+              <a href="../auth-forgot-password/ForgotPassword.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Forgot Password?</a>
+            </div>
+
+            <!-- Primary Sign In Button -->
+            <button id="login-submit-btn" type="submit" class="w-full py-2.5 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label text-label-lg flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="relative flex items-center justify-center">
+            <div class="border-t border-border w-full"></div>
+            <span data-design-text-token="body-sm" class="px-3 bg-surface font-body text-body-sm text-text-secondary shrink-0">or</span>
+            <div class="border-t border-border w-full"></div>
+          </div>
+
+          <!-- Continue with Google -->
+          <button id="google-login-btn" type="button" class="w-full py-2.5 px-4 rounded-lg bg-surface-elevated border border-border text-on-surface hover:border-primary/40 font-label text-label-lg flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"></path>
+            </svg>
+            <span data-design-text-token="label-lg">Continue with Google</span>
+          </button>
+
+          <!-- Footer Link -->
+          <p data-design-text-token="body-sm" class="text-center font-body text-body-sm text-text-secondary">
+            Don&#39;t have an account?
+            <a href="../auth-register/CreateAccount.html" class="font-label text-label-md text-primary hover:underline ml-1">Create Account</a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const togglePw = document.getElementById('toggle-login-pw');
+      togglePw.addEventListener('click', function () {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        togglePw.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+        togglePw.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+      });
+
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const emailErr = document.getElementById('login-email-err');
+      const pwErr = document.getElementById('login-pw-err');
+      const banner = document.getElementById('login-error-banner');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const emailVal = emailInput.value.trim();
+        const pwVal = pwInput.value;
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+        emailErr.hidden = validEmail;
+        pwErr.hidden = pwVal.length > 0;
+        banner.hidden = true;
+
+        if (!validEmail || !pwVal) return;
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Signing in...</span>';
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>Signed in — Ready</span>';
+        }, 700);
+      });
+
+      const googleBtn = document.getElementById('google-login-btn');
+      googleBtn.addEventListener('click', function () {
+        googleBtn.disabled = true;
+        googleBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Connecting to Google...</span>';
+        setTimeout(function () {
+          googleBtn.disabled = false;
+          googleBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>Google account verified</span>';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

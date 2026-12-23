@@ -1,0 +1,1002 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — BusinessFlow AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d8ba529d19ca235===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101A19',
+        'on-background': '#E8E9E2',
+        'sidebar': '#182522',
+        'on-sidebar': '#E8E9E2',
+        'surface': '#202E2A',
+        'on-surface': '#E8E9E2',
+        'surface-elevated': '#263630',
+        'on-surface-elevated': '#E8E9E2',
+        'text-secondary': '#A4AEA7',
+        'border': '#34433D',
+        'primary': '#C6A66B',
+        'on-primary': '#101A19',
+        'primary-container': '#3B311E',
+        'on-primary-container': '#FFDEA5',
+        'secondary': '#78A994',
+        'on-secondary': '#101A19',
+        'secondary-container': '#1F4F3E',
+        'on-secondary-container': '#BAEED6',
+        'success': '#78B89A',
+        'on-success': '#101A19',
+        'success-container': '#19382C',
+        'on-success-container': '#BAEED6',
+        'warning': '#D8A85D',
+        'on-warning': '#101A19',
+        'warning-container': '#382914',
+        'on-warning-container': '#FFDEA5',
+        'danger': '#D47777',
+        'on-danger': '#101A19',
+        'danger-container': '#3D1D1D',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background text-on-background">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-background/80 z-40 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-50 w-[240px] min-h-screen bg-sidebar text-on-sidebar border-r border-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-border">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 11L14 15L20 7" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16 7H20V11" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar tracking-tight">BusinessFlow</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">AI</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-3 flex flex-col gap-1" aria-label="Workspace modules">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../customers/Customers.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center justify-between px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-primary-container text-primary border border-primary/30 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">Tasks</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">AI Assistant</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-3 border-t border-border">
+        <div class="flex items-center gap-3 p-2 rounded hover:bg-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-lg shrink-0">
+            AM
+          </div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Alex Mercer</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Founder &amp; CEO</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">unfold_more</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Navigation Bar (Exact Shell Parity) -->
+      <header class="sticky top-0 z-30 h-16 bg-background border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-2 rounded bg-surface border border-border text-on-surface hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-text-secondary font-label text-label-sm">
+              <span>Workspace</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="text-primary">Tasks</span>
+            </nav>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-background">Tasks</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Global Search -->
+          <div class="relative hidden md:block w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search customers, orders, tasks..." aria-label="Global search" class="w-full pl-9 pr-12 py-2 rounded bg-surface border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-mono text-mono-sm absolute right-2.5 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+
+          <!-- Notification Bell + Dropdown -->
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-border text-on-surface hover:bg-surface-elevated hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+
+            <div id="notif-panel" hidden class="absolute right-0 mt-2 w-80 bg-surface-elevated border border-border rounded-lg shadow-xl p-4 z-50">
+              <div class="flex items-center justify-between pb-3 border-b border-border">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">Notifications</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-primary font-label text-label-sm">3 new</span>
+              </div>
+              <ul class="divide-y divide-border mt-2">
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">Order #ORD-8492 paid ($1,480.00)</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">8 minutes ago</p>
+                  </div>
+                </li>
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">AI Assistant flagged 2 renewal leads</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">42 minutes ago</p>
+                  </div>
+                </li>
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-warning mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">Q4 Tax Prep task due tomorrow</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">2 hours ago</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Avatar & Profile Dropdown -->
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-label="Account menu" aria-expanded="false" class="flex items-center gap-2 p-1 pr-2 rounded-full bg-surface border border-border hover:border-primary/50 transition-colors duration-state-change ease-state-change">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AM</div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary hidden sm:inline-block" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" hidden class="absolute right-0 mt-2 w-52 bg-surface-elevated border border-border rounded-lg shadow-xl py-1.5 z-50">
+              <div class="px-3.5 py-2 border-b border-border">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Alex Mercer</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">alex@northstar.io</p>
+              </div>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-on-surface-elevated hover:bg-surface">Personal Profile</a>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-on-surface-elevated hover:bg-surface">Account Settings</a>
+              <div class="border-t border-border my-1"></div>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-danger hover:bg-surface">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Tasks Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-2xl pb-24 flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section aria-label="Tasks Page Header" class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Tasks</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Organize work, track progress and keep your business moving.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-elevated text-on-surface-elevated border border-border font-label text-label-lg hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-lg">Calendar View</span>
+            </button>
+
+            <button id="open-create-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Task</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Task Statistics Cards -->
+        <section aria-label="Task Statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Total Tasks -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Total Tasks</h2>
+              <div class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">248</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  +11.2%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">vs last month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- To Do -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">To Do</h2>
+              <div class="w-9 h-9 rounded bg-warning-container text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pending_actions</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">64</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_down</span>
+                  -4.5%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">backlog reduced</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- In Progress -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">In Progress</h2>
+              <div class="w-9 h-9 rounded bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">autorenew</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">82</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  +9.3%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">active sprint</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Completed -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Completed</h2>
+              <div class="w-9 h-9 rounded bg-success-container text-success flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">102</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  +16.8%
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">on-time delivery</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Task Toolbar -->
+        <section aria-label="Task Filters and View Controls" class="bg-surface border border-border rounded-lg p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="relative flex-1 min-w-0 max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="task-search" type="search" placeholder="Search tasks by title or description..." aria-label="Search tasks" class="w-full pl-9 pr-4 py-2 rounded bg-background border border-border text-body-md text-on-background placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="assignee-filter" aria-label="Filter by assignee" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Assignees</option>
+              <option value="AM">Alex Mercer</option>
+              <option value="ER">Elena Rostova</option>
+              <option value="MV">Marcus Vance</option>
+              <option value="SK">Sora Takahashi</option>
+            </select>
+
+            <select id="priority-filter" aria-label="Filter by priority" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <select id="due-filter" aria-label="Filter by due date" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Due Dates</option>
+              <option value="week">Due This Week</option>
+              <option value="month">Due This Month</option>
+            </select>
+
+            <select id="project-filter" aria-label="Filter by project" class="rounded bg-background border border-border text-body-md text-on-background px-3 py-2 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Projects</option>
+              <option value="Finance &amp; Ops">Finance &amp; Ops</option>
+              <option value="CRM Platform">CRM Platform</option>
+              <option value="Growth &amp; Web">Growth &amp; Web</option>
+              <option value="Core Infrastructure">Core Infrastructure</option>
+            </select>
+
+            <!-- Kanban / List View Toggle -->
+            <div class="inline-flex items-center bg-background border border-border rounded p-1" role="group" aria-label="View mode">
+              <button id="view-kanban-btn" type="button" aria-label="Kanban view" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-surface-elevated text-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_kanban</span>
+                <span>Kanban</span>
+              </button>
+              <button id="view-list-btn" type="button" aria-label="List view" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+                <span>List</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KANBAN BOARD (4 Columns: Desktop 4-col, Tablet 2-col, Mobile stacked) -->
+        <section id="kanban-board-view" aria-label="Task Kanban Board" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-start">
+
+          <!-- Column 1: To Do -->
+          <div data-column="To Do" class="kanban-col bg-sidebar border border-border rounded-lg p-3.5 flex flex-col gap-3 min-h-[420px]">
+            <header class="flex items-center justify-between px-1 pb-2 border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar">To Do</h2>
+              </div>
+              <span data-col-count="To Do" class="px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">3</span>
+            </header>
+            <div data-col-list="To Do" class="flex flex-col gap-3 flex-1"></div>
+          </div>
+
+          <!-- Column 2: In Progress -->
+          <div data-column="In Progress" class="kanban-col bg-sidebar border border-border rounded-lg p-3.5 flex flex-col gap-3 min-h-[420px]">
+            <header class="flex items-center justify-between px-1 pb-2 border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar">In Progress</h2>
+              </div>
+              <span data-col-count="In Progress" class="px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">3</span>
+            </header>
+            <div data-col-list="In Progress" class="flex flex-col gap-3 flex-1"></div>
+          </div>
+
+          <!-- Column 3: In Review -->
+          <div data-column="In Review" class="kanban-col bg-sidebar border border-border rounded-lg p-3.5 flex flex-col gap-3 min-h-[420px]">
+            <header class="flex items-center justify-between px-1 pb-2 border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar">In Review</h2>
+              </div>
+              <span data-col-count="In Review" class="px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">2</span>
+            </header>
+            <div data-col-list="In Review" class="flex flex-col gap-3 flex-1"></div>
+          </div>
+
+          <!-- Column 4: Completed -->
+          <div data-column="Completed" class="kanban-col bg-sidebar border border-border rounded-lg p-3.5 flex flex-col gap-3 min-h-[420px]">
+            <header class="flex items-center justify-between px-1 pb-2 border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar">Completed</h2>
+              </div>
+              <span data-col-count="Completed" class="px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">3</span>
+            </header>
+            <div data-col-list="Completed" class="flex flex-col gap-3 flex-1"></div>
+          </div>
+
+        </section>
+
+        <!-- LIST VIEW (Hidden by default) -->
+        <section id="task-list-view" hidden aria-label="Task List View" class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface-elevated/60">
+                  <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Task</span></th>
+                  <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Project</span></th>
+                  <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Status</span></th>
+                  <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Priority</span></th>
+                  <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Assignee</span></th>
+                  <th scope="col" class="py-3.5 px-4"><span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Due Date</span></th>
+                </tr>
+              </thead>
+              <tbody id="task-list-body" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- TASK DETAIL DRAWER -->
+  <div id="task-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-background/75 flex justify-end">
+    <aside id="task-drawer" aria-label="Task Details" class="w-full max-w-lg bg-sidebar border-l border-border min-h-screen flex flex-col justify-between overflow-y-auto shadow-2xl">
+      <div class="p-6 flex flex-col gap-5">
+        <header class="flex items-start justify-between gap-4 pb-4 border-b border-border">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="drawer-task-project" class="px-2 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-label text-label-sm">CRM Platform</span>
+              <span id="drawer-task-priority" class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">High</span>
+            </div>
+            <h2 id="drawer-task-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-sidebar">Develop customer CRM module</h2>
+          </div>
+          <button id="close-task-drawer-btn" type="button" aria-label="Close task details" class="p-1.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <p id="drawer-task-desc" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary"></p>
+
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-2 gap-3 bg-surface border border-border rounded-lg p-4">
+          <div>
+            <p class="font-label text-label-sm text-text-secondary">Status</p>
+            <select id="drawer-status-select" aria-label="Update task status" class="mt-1 w-full rounded bg-background border border-border px-2.5 py-1.5 text-body-sm text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="In Review">In Review</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-text-secondary">Assigned Team</p>
+            <div class="mt-1.5 flex items-center gap-2">
+              <span id="drawer-assignee-avatar" class="w-7 h-7 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-sm">ER</span>
+              <span id="drawer-assignee-name" class="text-body-sm text-on-surface">Elena Rostova</span>
+            </div>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-text-secondary">Start Date</p>
+            <p class="text-body-sm text-on-surface tabular-nums mt-1">Dec 15, 2026</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-text-secondary">Due Date</p>
+            <p id="drawer-task-due" class="text-body-sm text-primary tabular-nums mt-1">Dec 26, 2026</p>
+          </div>
+        </div>
+
+        <!-- Subtasks -->
+        <section class="flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase tracking-wider">Subtasks</h3>
+          <ul class="bg-surface border border-border rounded-lg divide-y divide-border">
+            <li class="p-3 flex items-center gap-3">
+              <input type="checkbox" checked class="rounded border-border bg-background text-primary focus:ring-primary">
+              <span class="text-body-sm text-text-secondary line-through">Finalize schema and API endpoints</span>
+            </li>
+            <li class="p-3 flex items-center gap-3">
+              <input type="checkbox" class="rounded border-border bg-background text-primary focus:ring-primary">
+              <span class="text-body-sm text-on-surface">Connect customer filter &amp; drawer state</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Attachments -->
+        <section class="flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase tracking-wider">Attachments</h3>
+          <div class="bg-surface border border-border rounded-lg p-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">description</span>
+              <span class="text-body-sm text-on-surface">Q4_Spec_Brief.pdf</span>
+            </div>
+            <span class="text-body-sm text-text-secondary tabular-nums">1.4 MB</span>
+          </div>
+        </section>
+
+        <!-- Comments & Activity -->
+        <section class="flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase tracking-wider">Activity &amp; Comments</h3>
+          <div class="bg-surface border border-border rounded-lg p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Alex Mercer</span>
+              <span class="text-body-sm text-text-secondary tabular-nums">2h ago</span>
+            </div>
+            <p class="text-body-sm text-text-secondary">Please prioritize the enterprise account filters before Friday&#39;s release.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="p-5 border-t border-border bg-surface flex items-center justify-between gap-3">
+        <button id="drawer-delete-task-btn" type="button" class="px-4 py-2 rounded bg-danger-container border border-danger/40 text-on-danger-container font-label text-label-lg hover:opacity-90">Delete Task</button>
+        <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Edit Task</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- CREATE TASK MODAL -->
+  <div id="create-task-modal" hidden role="dialog" aria-modal="true" aria-labelledby="create-task-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+    <div class="w-full max-w-xl bg-surface-elevated border border-border rounded-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <header class="px-6 py-4 border-b border-border flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="create-task-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-elevated">Create Task</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Assign work, set priority, and schedule delivery.</p>
+        </div>
+        <button id="close-create-task-x" type="button" aria-label="Close modal" class="p-1.5 rounded text-text-secondary hover:text-on-surface hover:bg-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="create-task-form" class="p-6 flex flex-col gap-4 overflow-y-auto">
+        <div class="flex flex-col gap-1.5">
+          <label for="new-task-title" class="font-label text-label-md text-on-surface-elevated">Task title</label>
+          <input id="new-task-title" type="text" required placeholder="e.g. Finalize Q1 retention playbook" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="new-task-desc" class="font-label text-label-md text-on-surface-elevated">Description</label>
+          <textarea id="new-task-desc" rows="2" placeholder="Outline deliverables and acceptance criteria..." class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="new-task-project" class="font-label text-label-md text-on-surface-elevated">Project</label>
+            <select id="new-task-project" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="CRM Platform">CRM Platform</option>
+              <option value="Finance &amp; Ops">Finance &amp; Ops</option>
+              <option value="Growth &amp; Web">Growth &amp; Web</option>
+              <option value="Core Infrastructure">Core Infrastructure</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="new-task-assignee" class="font-label text-label-md text-on-surface-elevated">Assign team member</label>
+            <select id="new-task-assignee" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="AM|Alex Mercer">Alex Mercer</option>
+              <option value="ER|Elena Rostova">Elena Rostova</option>
+              <option value="MV|Marcus Vance">Marcus Vance</option>
+              <option value="SK|Sora Takahashi">Sora Takahashi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="new-task-priority" class="font-label text-label-md text-on-surface-elevated">Priority</label>
+            <select id="new-task-priority" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="new-task-status" class="font-label text-label-md text-on-surface-elevated">Status</label>
+            <select id="new-task-status" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="In Review">In Review</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="new-task-start" class="font-label text-label-md text-on-surface-elevated">Start date</label>
+            <input id="new-task-start" type="date" value="2026-12-23" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="new-task-due" class="font-label text-label-md text-on-surface-elevated">Due date</label>
+            <input id="new-task-due" type="date" value="2026-12-30" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="new-task-subtasks" class="font-label text-label-md text-on-surface-elevated">Add subtasks (comma-separated)</label>
+          <input id="new-task-subtasks" type="text" placeholder="Draft outline, Review with finance, Publish" class="rounded bg-background border border-border px-3 py-2 text-body-md text-on-background placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface-elevated">Attach files</span>
+          <label class="flex items-center justify-center gap-2 p-3 rounded-lg border border-dashed border-border bg-surface hover:border-primary/60 cursor-pointer text-body-sm text-text-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">attach_file</span>
+            <span>Click to attach specifications or assets</span>
+            <input type="file" class="sr-only">
+          </label>
+        </div>
+
+        <footer class="pt-4 border-t border-border flex items-center justify-end gap-3">
+          <button id="cancel-create-task-btn" type="button" class="px-4 py-2 rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:border-primary/50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Create Task</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE TASK CONFIRMATION DIALOG -->
+  <div id="delete-confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="delete-confirm-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+    <div class="w-full max-w-md bg-surface-elevated border border-border rounded-xl p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">delete_forever</span>
+        </div>
+        <div>
+          <h2 id="delete-confirm-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">Delete Task?</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-1">This action permanently removes the task and its subtasks from the board.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="keep-task-btn" type="button" class="px-4 py-2 rounded bg-surface border border-border text-on-surface font-label text-label-lg hover:border-primary/50">Cancel</button>
+        <button id="confirm-delete-task-btn" type="button" class="px-4 py-2 rounded bg-danger text-on-danger font-label text-label-lg hover:opacity-90">Delete Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div id="success-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-surface-elevated border border-success/50 rounded-lg px-4 py-3 shadow-xl flex items-center gap-3">
+    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Task created successfully</span>
+  </div>
+
+  <script>
+    (function () {
+      var tasks = [
+        { id: 1, title: 'Prepare monthly sales report', desc: 'Compile December revenue, churn, and cohort retention figures for leadership.', priority: 'High', status: 'To Do', assignee: 'AM', assigneeName: 'Alex Mercer', due: 'Dec 24, 2026', dueScope: 'week', project: 'Finance & Ops', comments: 4, attachments: 2 },
+        { id: 2, title: 'Update customer database', desc: 'Audit enterprise billing contacts and tag Q4 renewal accounts.', priority: 'Medium', status: 'To Do', assignee: 'ER', assigneeName: 'Elena Rostova', due: 'Dec 26, 2026', dueScope: 'week', project: 'CRM Platform', comments: 2, attachments: 1 },
+        { id: 3, title: 'Review marketing strategy', desc: 'Evaluate Q1 paid acquisition channels and content calendar.', priority: 'Low', status: 'To Do', assignee: 'MV', assigneeName: 'Marcus Vance', due: 'Dec 30, 2026', dueScope: 'month', project: 'Growth & Web', comments: 5, attachments: 3 },
+
+        { id: 4, title: 'Develop customer CRM module', desc: 'Build profile preview drawer, segment filters, and bulk export.', priority: 'High', status: 'In Progress', assignee: 'ER', assigneeName: 'Elena Rostova', due: 'Dec 25, 2026', dueScope: 'week', project: 'CRM Platform', comments: 7, attachments: 2 },
+        { id: 5, title: 'Design analytics dashboard', desc: 'Refine Midnight Emerald chart hierarchy and KPI comparison badges.', priority: 'High', status: 'In Progress', assignee: 'SK', assigneeName: 'Sora Takahashi', due: 'Dec 27, 2026', dueScope: 'week', project: 'Growth & Web', comments: 6, attachments: 4 },
+        { id: 6, title: 'Integrate payment gateway', desc: 'Connect Stripe webhook settlement events to Orders ledger.', priority: 'Medium', status: 'In Progress', assignee: 'AM', assigneeName: 'Alex Mercer', due: 'Dec 29, 2026', dueScope: 'month', project: 'Core Infrastructure', comments: 3, attachments: 1 },
+
+        { id: 7, title: 'Review landing page design', desc: 'Verify hero typography contrast and responsive mobile breakpoints.', priority: 'Medium', status: 'In Review', assignee: 'SK', assigneeName: 'Sora Takahashi', due: 'Dec 24, 2026', dueScope: 'week', project: 'Growth & Web', comments: 8, attachments: 2 },
+        { id: 8, title: 'Test customer registration', desc: 'Run end-to-end validation for workspace onboarding and email reset.', priority: 'High', status: 'In Review', assignee: 'MV', assigneeName: 'Marcus Vance', due: 'Dec 25, 2026', dueScope: 'week', project: 'Core Infrastructure', comments: 2, attachments: 1 },
+
+        { id: 9, title: 'Set up project repository', desc: 'Initialize monorepo CI pipeline and automated token validation.', priority: 'Low', status: 'Completed', assignee: 'AM', assigneeName: 'Alex Mercer', due: 'Dec 18, 2026', dueScope: 'month', project: 'Core Infrastructure', comments: 3, attachments: 0 },
+        { id: 10, title: 'Create authentication UI', desc: 'Deliver login, signup, and password recovery screens.', priority: 'Medium', status: 'Completed', assignee: 'SK', assigneeName: 'Sora Takahashi', due: 'Dec 20, 2026', dueScope: 'month', project: 'Growth & Web', comments: 5, attachments: 2 },
+        { id: 11, title: 'Configure dashboard navigation', desc: 'Standardize persistent sidebar and top bar across all views.', priority: 'Low', status: 'Completed', assignee: 'ER', assigneeName: 'Elena Rostova', due: 'Dec 22, 2026', dueScope: 'month', project: 'CRM Platform', comments: 4, attachments: 1 }
+      ];
+
+      var activeTaskId = null;
+      var draggedTaskId = null;
+      var columns = ['To Do', 'In Progress', 'In Review', 'Completed'];
+
+      var searchInput = document.getElementById('task-search');
+      var assigneeFilter = document.getElementById('assignee-filter');
+      var priorityFilter = document.getElementById('priority-filter');
+      var dueFilter = document.getElementById('due-filter');
+      var projectFilter = document.getElementById('project-filter');
+
+      function priorityBadge(p) {
+        if (p === 'High') return '<span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">High</span>';
+        if (p === 'Medium') return '<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>';
+        return '<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Low</span>';
+      }
+
+      function renderTasks() {
+        var q = searchInput.value.toLowerCase().trim();
+        var asg = assigneeFilter.value;
+        var pri = priorityFilter.value;
+        var due = dueFilter.value;
+        var prj = projectFilter.value;
+
+        var filtered = tasks.filter(function (t) {
+          var mq = !q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+          var ma = asg === 'all' || t.assignee === asg;
+          var mp = pri === 'all' || t.priority === pri;
+          var md = due === 'all' || t.dueScope === due || (due === 'month' && t.dueScope === 'week');
+          var mj = prj === 'all' || t.project === prj;
+          return mq && ma && mp && md && mj;
+        });
+
+        columns.forEach(function (col) {
+          var colTasks = filtered.filter(function (t) { return t.status === col; });
+          var countEl = document.querySelector('[data-col-count="' + col + '"]');
+          var listEl = document.querySelector('[data-col-list="' + col + '"]');
+          if (countEl) countEl.textContent = String(colTasks.length);
+          if (!listEl) return;
+
+          if (colTasks.length === 0) {
+            listEl.innerHTML = '<div class="flex-1 border border-dashed border-border rounded-lg p-6 flex flex-col items-center justify-center text-center gap-2 text-text-secondary"><span class="material-symbols-outlined text-[24px]" aria-hidden="true">inbox</span><p class="font-body text-body-sm">No tasks in ' + col + '</p></div>';
+          } else {
+            listEl.innerHTML = colTasks.map(function (t) {
+              return '<article draggable="true" data-task-id="' + t.id + '" class="bg-surface border border-border rounded-lg p-4 flex flex-col gap-3 hover:border-primary/50 hover:bg-surface-elevated/60 transition-colors duration-state-change ease-state-change cursor-pointer">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="px-2 py-0.5 rounded bg-background border border-border text-text-secondary font-label text-label-sm truncate">' + t.project + '</span>' +
+                  priorityBadge(t.priority) +
+                '</div>' +
+                '<div>' +
+                  '<h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">' + t.title + '</h3>' +
+                  '<p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1 line-clamp-2">' + t.desc + '</p>' +
+                '</div>' +
+                '<footer class="pt-3 border-t border-border flex items-center justify-between gap-2">' +
+                  '<div class="flex items-center gap-2">' +
+                    '<div class="w-7 h-7 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-sm shrink-0" title="' + t.assigneeName + '">' + t.assignee + '</div>' +
+                    '<span class="font-body text-body-sm text-text-secondary tabular-nums">' + t.due + '</span>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-2.5 text-text-secondary text-body-sm tabular-nums">' +
+                    '<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble</span>' + t.comments + '</span>' +
+                    '<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">attach_file</span>' + t.attachments + '</span>' +
+                  '</div>' +
+                '</footer>' +
+              '</article>';
+            }).join('');
+          }
+        });
+
+        // List View
+        var listBody = document.getElementById('task-list-body');
+        if (listBody) {
+          listBody.innerHTML = filtered.map(function (t) {
+            return '<tr data-task-id="' + t.id + '" class="hover:bg-surface-elevated/50 transition-colors cursor-pointer">' +
+              '<td class="py-3.5 px-4"><p class="font-label text-label-lg text-on-surface">' + t.title + '</p><p class="font-body text-body-sm text-text-secondary">' + t.desc + '</p></td>' +
+              '<td class="py-3.5 px-4"><span class="font-body text-body-sm text-text-secondary">' + t.project + '</span></td>' +
+              '<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-border font-label text-label-sm text-on-surface">' + t.status + '</span></td>' +
+              '<td class="py-3.5 px-4">' + priorityBadge(t.priority) + '</td>' +
+              '<td class="py-3.5 px-4"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-sm">' + t.assignee + '</span><span class="text-body-sm text-on-surface">' + t.assigneeName + '</span></div></td>' +
+              '<td class="py-3.5 px-4"><span class="font-body text-body-sm text-text-secondary tabular-nums whitespace-nowrap">' + t.due + '</span></td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        // Bind Click & Drag
+        document.querySelectorAll('[data-task-id]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openTaskDrawer(Number(el.getAttribute('data-task-id')));
+          });
+          el.addEventListener('dragstart', function () {
+            draggedTaskId = Number(el.getAttribute('data-task-id'));
+            el.classList.add('opacity-50');
+          });
+          el.addEventListener('dragend', function () {
+            el.classList.remove('opacity-50');
+          });
+        });
+      }
+
+      // Column Drop Targets
+      document.querySelectorAll('.kanban-col').forEach(function (colEl) {
+        colEl.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          colEl.classList.add('border-primary');
+        });
+        colEl.addEventListener('dragleave', function () {
+          colEl.classList.remove('border-primary');
+        });
+        colEl.addEventListener('drop', function (e) {
+          e.preventDefault();
+          colEl.classList.remove('border-primary');
+          var newStatus = colEl.getAttribute('data-column');
+          var t = tasks.find(function (item) { return item.id === draggedTaskId; });
+          if (t && newStatus) {
+            t.status = newStatus;
+            renderTasks();
+            showToast('Moved "' + t.title + '" to ' + newStatus);
+          }
+        });
+      });
+
+      // Task Detail Drawer
+      var drawerBackdrop = document.getElementById('task-drawer-backdrop');
+      var statusSelect = document.getElementById('drawer-status-select');
+      function openTaskDrawer(id) {
+        var t = tasks.find(function (item) { return item.id === id; });
+        if (!t) return;
+        activeTaskId = t.id;
+        document.getElementById('drawer-task-project').textContent = t.project;
+        document.getElementById('drawer-task-priority').textContent = t.priority;
+        document.getElementById('drawer-task-title').textContent = t.title;
+        document.getElementById('drawer-task-desc').textContent = t.desc;
+        statusSelect.value = t.status;
+        document.getElementById('drawer-assignee-avatar').textContent = t.assignee;
+        document.getElementById('drawer-assignee-name').textContent = t.assigneeName;
+        document.getElementById('drawer-task-due').textContent = t.due;
+        drawerBackdrop.hidden = false;
+      }
+      statusSelect.addEventListener('change', function () {
+        var t = tasks.find(function (item) { return item.id === activeTaskId; });
+        if (t) {
+          t.status = statusSelect.value;
+          renderTasks();
+          showToast('Status updated to ' + t.status);
+        }
+      });
+      document.getElementById('close-task-drawer-btn').addEventListener('click', function () { drawerBackdrop.hidden = true; });
+      drawerBackdrop.addEventListener('click', function (e) { if (e.target === drawerBackdrop) drawerBackdrop.hidden = true; });
+
+      // Delete Confirmation
+      var deleteModal = document.getElementById('delete-confirm-modal');
+      document.getElementById('drawer-delete-task-btn').addEventListener('click', function () { deleteModal.hidden = false; });
+      document.getElementById('keep-task-btn').addEventListener('click', function () { deleteModal.hidden = true; });
+      document.getElementById('confirm-delete-task-btn').addEventListener('click', function () {
+        tasks = tasks.filter(function (item) { return item.id !== activeTaskId; });
+        deleteModal.hidden = true;
+        drawerBackdrop.hidden = true;
+        renderTasks();
+        showToast('Task deleted');
+      });
+
+      // Toast
+      var toast = document.getElementById('success-toast');
+      function showToast(msg) {
+        document.getElementById('toast-message').textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 3000);
+      }
+
+      // Create Task Modal
+      var createModal = document.getElementById('create-task-modal');
+      document.getElementById('open-create-task-btn').addEventListener('click', function () { createModal.hidden = false; });
+      document.getElementById('close-create-task-x').addEventListener('click', function () { createModal.hidden = true; });
+      document.getElementById('cancel-create-task-btn').addEventListener('click', function () { createModal.hidden = true; });
+      document.getElementById('create-task-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('new-task-title').value.trim();
+        if (!title) return;
+        var asgParts = document.getElementById('new-task-assignee').value.split('|');
+        tasks.unshift({
+          id: Date.now(),
+          title: title,
+          desc: document.getElementById('new-task-desc').value.trim() || 'Newly scheduled workspace task.',
+          priority: document.getElementById('new-task-priority').value,
+          status: document.getElementById('new-task-status').value,
+          assignee: asgParts[0],
+          assigneeName: asgParts[1],
+          due: 'Dec 30, 2026',
+          dueScope: 'month',
+          project: document.getElementById('new-task-project').value,
+          comments: 0,
+          attachments: 0
+        });
+        document.getElementById('create-task-form').reset();
+        createModal.hidden = true;
+        renderTasks();
+        showToast('Task created successfully');
+      });
+
+      // Kanban / List Toggle
+      var kanbanView = document.getElementById('kanban-board-view');
+      var listView = document.getElementById('task-list-view');
+      var kanbanBtn = document.getElementById('view-kanban-btn');
+      var listBtn = document.getElementById('view-list-btn');
+      kanbanBtn.addEventListener('click', function () {
+        kanbanView.hidden = false;
+        listView.hidden = true;
+        kanbanBtn.classList.add('bg-surface-elevated', 'text-primary');
+        kanbanBtn.classList.remove('text-text-secondary');
+        listBtn.classList.remove('bg-surface-elevated', 'text-primary');
+        listBtn.classList.add('text-text-secondary');
+      });
+      listBtn.addEventListener('click', function () {
+        kanbanView.hidden = true;
+        listView.hidden = false;
+        listBtn.classList.add('bg-surface-elevated', 'text-primary');
+        listBtn.classList.remove('text-text-secondary');
+        kanbanBtn.classList.remove('bg-surface-elevated', 'text-primary');
+        kanbanBtn.classList.add('text-text-secondary');
+      });
+
+      [searchInput, assigneeFilter, priorityFilter, dueFilter, projectFilter].forEach(function (el) {
+        el.addEventListener('input', renderTasks);
+      });
+
+      // Sidebar & Header Dropdowns
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      document.getElementById('close-sidebar-btn').addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+
+      var notifBtn = document.getElementById('notif-btn');
+      var notifPanel = document.getElementById('notif-panel');
+      var profileBtn = document.getElementById('profile-btn');
+      var profileMenu = document.getElementById('profile-menu');
+      notifBtn.addEventListener('click', function (e) { e.stopPropagation(); notifPanel.hidden = !notifPanel.hidden; profileMenu.hidden = true; });
+      profileBtn.addEventListener('click', function (e) { e.stopPropagation(); profileMenu.hidden = !profileMenu.hidden; notifPanel.hidden = true; });
+      document.addEventListener('click', function () { notifPanel.hidden = true; profileMenu.hidden = true; });
+
+      renderTasks();
+    })();
+  </script>
+
+
+</body></html>

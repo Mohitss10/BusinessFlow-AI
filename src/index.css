@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--bg-canvas);
+  --color-sidebar: var(--bg-sidebar);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-muted: var(--bg-surface-muted);
+
+  --color-foreground: var(--text-primary);
+  --color-secondary-text: var(--text-secondary);
+  --color-muted-text: var(--text-muted);
+
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--brand-primary);
+  --color-primary-foreground: var(--brand-primary-fg);
+  --color-primary-container: var(--brand-primary-container);
+  --color-on-primary-container: var(--brand-on-primary-container);
+
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-foreground: var(--brand-secondary-fg);
+  --color-secondary-container: var(--brand-secondary-container);
+  --color-on-secondary-container: var(--brand-on-secondary-container);
+
+  --color-success: var(--status-success);
+  --color-success-container: var(--status-success-bg);
+  --color-on-success-container: var(--status-success-fg);
+
+  --color-warning: var(--status-warning);
+  --color-warning-container: var(--status-warning-bg);
+  --color-on-warning-container: var(--status-warning-fg);
+
+  --color-danger: var(--status-danger);
+  --color-danger-container: var(--status-danger-bg);
+  --color-on-danger-container: var(--status-danger-fg);
+
+  --color-info: var(--status-info);
+  --color-info-container: var(--status-info-bg);
+  --color-on-info-container: var(--status-info-fg);
+}
+
+:root {
+  /* Warm Alabaster Light Theme */
+  --bg-canvas: #F5F2EC;
+  --bg-sidebar: #EBE6DC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FAF8F4;
+  --bg-surface-muted: #EFEBE2;
+
+  --text-primary: #14211D;
+  --text-secondary: #4D5E57;
+  --text-muted: #6C7D76;
+
+  --border-default: #DDD6C9;
+  --border-strong: #C5BCA9;
+
+  --brand-primary: #9C7838;
+  --brand-primary-fg: #FFFFFF;
+  --brand-primary-container: #F5EBD6;
+  --brand-on-primary-container: #5C4315;
+
+  --brand-secondary: #2D6B55;
+  --brand-secondary-fg: #FFFFFF;
+  --brand-secondary-container: #E0EFE8;
+  --brand-on-secondary-container: #1A4637;
+
+  --status-success: #247353;
+  --status-success-bg: #E1F2EA;
+  --status-success-fg: #144D36;
+
+  --status-warning: #A36F1F;
+  --status-warning-bg: #FBF0D9;
+  --status-warning-fg: #66420C;
+
+  --status-danger: #B34040;
+  --status-danger-bg: #FBE4E4;
+  --status-danger-fg: #751F1F;
+
+  --status-info: #2C6782;
+  --status-info-bg: #E1EEF4;
+  --status-info-fg: #1A455A;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Midnight Emerald + Champagne Dark Theme (Stitch Primary) */
+  --bg-canvas: #101A19;
+  --bg-sidebar: #182522;
+  --bg-surface: #202E2A;
+  --bg-surface-elevated: #263630;
+  --bg-surface-muted: #1B2824;
+
+  --text-primary: #E8E9E2;
+  --text-secondary: #A4AEA7;
+  --text-muted: #7F8C84;
+
+  --border-default: #34433D;
+  --border-strong: #44564F;
+
+  --brand-primary: #C6A66B;
+  --brand-primary-fg: #101A19;
+  --brand-primary-container: #3B311E;
+  --brand-on-primary-container: #FFDEA5;
+
+  --brand-secondary: #78A994;
+  --brand-secondary-fg: #101A19;
+  --brand-secondary-container: #1F4F3E;
+  --brand-on-secondary-container: #BAEED6;
+
+  --status-success: #78B89A;
+  --status-success-bg: #19382C;
+  --status-success-fg: #BAEED6;
+
+  --status-warning: #D8A85D;
+  --status-warning-bg: #382914;
+  --status-warning-fg: #FFDEA5;
+
+  --status-danger: #D47777;
+  --status-danger-bg: #3D1D1D;
+  --status-danger-fg: #FFDAD6;
+
+  --status-info: #78AEC6;
+  --status-info-bg: #18323D;
+  --status-info-fg: #C5E8F7;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  #root,
+  main {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

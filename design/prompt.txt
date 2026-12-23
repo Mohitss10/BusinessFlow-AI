@@ -1,0 +1,241 @@
+BUSINESSFLOW AI — FULL-STACK PROJECT GENERATION INSTRUCTIONS
+Build a complete, functional, production-oriented full-stack SaaS application named BusinessFlow AI.
+This is not just a UI prototype. Generate the complete frontend, backend, database integration, authentication, API routes, AI integration, configuration files and documentation.
+1. STRICT TECHNOLOGY RULES
+IMPORTANT: USE PURE JAVASCRIPT ONLY.
+Do not use TypeScript anywhere in this project.
+
+
+JavaScript ES6+
+
+JSX for React components
+
+.js for JavaScript files
+
+.jsx for React components
+
+No .ts files
+
+No .tsx files
+
+No TypeScript configuration
+
+No Redux
+
+No Next.js
+2. FRONTEND TECHNOLOGY
+Create the frontend using:
+
+
+React.js
+
+Vite
+
+JavaScript + JSX
+
+Tailwind CSS
+
+React Router DOM
+
+Lucide React for icons
+
+Recharts for charts
+
+Firebase JavaScript SDK
+
+Axios for API communication
+Frontend responsibilities:
+
+
+Responsive UI
+
+Authentication screens
+
+Dashboard and all business management modules
+
+Form validation
+
+Protected routes
+
+API integration
+
+Firebase authentication
+
+AI assistant chat interface
+
+Loading, error, success and empty states
+3. BACKEND TECHNOLOGY
+Create a completely separate backend using:
+
+
+Node.js
+
+Express.js
+
+JavaScript ES Modules
+
+Firebase Admin SDK
+
+Firebase Firestore
+
+Gemini API using the official Google GenAI JavaScript SDK
+
+dotenv for environment variables
+
+cors
+
+helmet
+
+express-rate-limit
+
+zod for request validation
+Backend responsibilities:
+
+
+REST API architecture
+
+Authentication token verification
+
+User and business data management
+
+Customer CRUD
+
+Orders CRUD
+
+Tasks CRUD
+
+Analytics endpoints
+
+AI assistant endpoints
+
+Gemini integration
+
+Firestore database operations
+
+Error handling and input validation
+
+Secure API access
+4. DATABASE AND AUTHENTICATION
+Use Firebase services:
+
+
+Firebase Authentication for registration, login and password reset.
+
+Cloud Firestore for application data.
+
+Firebase Admin SDK on the backend.
+
+Verify Firebase ID tokens on protected backend routes.
+
+Implement appropriate Firestore security rules.
+
+Keep business data separated by authenticated user or business/workspace.
+
+Never expose Firebase Admin credentials or Gemini API keys in frontend code.
+5. AI INTEGRATION
+Use Google Gemini through the backend only.
+Implement an AI Business Assistant that can:
+
+
+Answer questions about business performance.
+
+Summarize revenue and sales.
+
+Analyze customer activity.
+
+Summarize orders.
+
+Suggest task priorities.
+
+Generate business insights.
+
+Provide recommendations based on actual business data.
+Architecture:
+React frontend → Express backend → Verify user → Fetch authorized Firestore data → Gemini API → Return response.
+Do not send fabricated business data to Gemini when real data is available.
+Use system prompts and structured responses where appropriate.
+6. REQUIRED PROJECT STRUCTURE
+Create two separate top-level folders named frontend and backend.
+Use this structure as the target:
+BusinessFlow-AI/ │ ├── frontend/ │ ├── public/ │ ├── src/ │ │ ├── assets/ │ │ ├── components/ │ │ ├── layouts/ │ │ ├── pages/ │ │ │ ├── auth/ │ │ │ ├── dashboard/ │ │ │ ├── customers/ │ │ │ ├── orders/ │ │ │ ├── tasks/ │ │ │ ├── analytics/ │ │ │ ├── assistant/ │ │ │ └── settings/ │ │ ├── context/ │ │ ├── hooks/ │ │ ├── services/ │ │ ├── firebase/ │ │ ├── utils/ │ │ ├── App.jsx │ │ └── main.jsx │ ├── .env │ ├── .env.example │ ├── .gitignore │ ├── index.html │ └── package.json │ ├── backend/ │ ├── src/ │ │ ├── config/ │ │ ├── controllers/ │ │ ├── middleware/ │ │ ├── models/ │ │ ├── routes/ │ │ ├── services/ │ │ ├── utils/ │ │ ├── validators/ │ │ ├── app.js │ │ └── server.js │ ├── .env │ ├── .env.example │ ├── .gitignore │ └── package.json │ ├── firebase/ │ ├── firestore.rules │ └── firestore.indexes.json │ ├── README.md └── .gitignore
+You may add files or folders when necessary, but maintain the separation between frontend and backend.
+7. ENVIRONMENT FILES
+Create separate environment files for both folders.
+Frontend .env.example:
+VITE_API_URL=http://localhost:5000/api VITE_FIREBASE_API_KEY=your_firebase_api_key VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com VITE_FIREBASE_PROJECT_ID=your_firebase_project_id VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id VITE_FIREBASE_APP_ID=your_app_id
+Backend .env.example:
+PORT=5000 NODE_ENV=development CLIENT_URL=http://localhost:5173 GEMINI_API_KEY=your_gemini_api_key FIREBASE_PROJECT_ID=your_firebase_project_id FIREBASE_SERVICE_ACCOUNT_JSON=your_firebase_service_account_json
+Also create matching .env template files containing placeholders only. Do not insert real credentials.
+Add both .env files to .gitignore. Never commit real secrets to GitHub.
+I will manually replace the placeholder values with my actual credentials after importing the project into VS Code.
+8. APPLICATION MODULES
+Build all eight previously designed modules:
+
+
+Authentication — Login, Registration and Forgot Password.
+
+Overview Dashboard — KPIs, revenue chart, recent orders, activities and AI insights.
+
+Customer Management — Customer list, search, filters, customer details and CRUD.
+
+Orders Management — Order creation, status, payments, order details and CRUD.
+
+Task Management — Kanban, list view, task creation, assignment and status updates.
+
+Analytics — Revenue, sales, customer growth, performance charts and reports.
+
+AI Business Assistant — Gemini-powered business chat and contextual insights.
+
+Settings — Profile, business information, team, notifications, security, integrations and preferences.
+Use the existing Stitch screens as the primary UI reference. Preserve their Midnight Emerald + Champagne visual identity, typography, spacing, layouts and responsive behavior.
+9. FUNCTIONALITY REQUIREMENTS
+
+
+No dead buttons or decorative-only controls.
+
+No fake authentication.
+
+No frontend-only CRUD.
+
+No hardcoded production business data.
+
+Every important form must have validation.
+
+Connect frontend actions to real backend APIs.
+
+Add proper loading, success and error states.
+
+Implement protected frontend and backend routes.
+
+Use reusable components and clean architecture.
+
+Use consistent API response formats.
+
+Add sensible empty states.
+
+Add sample/demo data only through an intentional development seed process.
+10. PROJECT CONFIGURATION
+
+
+Configure npm scripts for both folders.
+
+Frontend should run using npm run dev.
+
+Backend should run using npm run dev.
+
+Add a root README with installation and setup instructions.
+
+Explain how to configure Firebase and Gemini credentials.
+
+Explain how to run frontend and backend independently.
+
+Add .gitignore files to prevent committing dependencies, environment secrets and build outputs.
+11. FINAL INSTRUCTION
+Generate the complete project with working frontend and backend folders.
+Do not silently change the technology stack.
+Do not use TypeScript under any circumstances.
+Do not put backend logic inside frontend components.
+Do not expose private keys in client-side code.
+If a feature cannot be fully implemented automatically, create its correct file structure, API contract and clear TODO documentation instead of pretending that it works.
+Before finishing, verify the project structure, package dependencies, imports, environment variable usage and npm scripts.
+The final output must be a clean, maintainable JavaScript full-stack project ready to import into VS Code, configure with my own credentials, test locally and deploy. You can hotlink images from the html

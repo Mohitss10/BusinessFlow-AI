@@ -1,0 +1,1273 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — BusinessFlow AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d8ba529d19ca235===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101A19',
+        'on-background': '#E8E9E2',
+        'sidebar': '#182522',
+        'on-sidebar': '#E8E9E2',
+        'surface': '#202E2A',
+        'on-surface': '#E8E9E2',
+        'surface-elevated': '#263630',
+        'on-surface-elevated': '#E8E9E2',
+        'text-secondary': '#A4AEA7',
+        'border': '#34433D',
+        'primary': '#C6A66B',
+        'on-primary': '#101A19',
+        'primary-container': '#3B311E',
+        'on-primary-container': '#FFDEA5',
+        'secondary': '#78A994',
+        'on-secondary': '#101A19',
+        'secondary-container': '#1F4F3E',
+        'on-secondary-container': '#BAEED6',
+        'success': '#78B89A',
+        'on-success': '#101A19',
+        'success-container': '#19382C',
+        'on-success-container': '#BAEED6',
+        'warning': '#D8A85D',
+        'on-warning': '#101A19',
+        'warning-container': '#382914',
+        'on-warning-container': '#FFDEA5',
+        'danger': '#D47777',
+        'on-danger': '#101A19',
+        'danger-container': '#3D1D1D',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background text-on-background">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-background/80 z-40 lg:hidden" hidden></div>
+
+    <!-- Persistent Left Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-50 w-[240px] min-h-screen bg-sidebar text-on-sidebar border-r border-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-border">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 11L14 15L20 7" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16 7H20V11" stroke="#C6A66B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar tracking-tight">BusinessFlow</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">AI</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-3 flex flex-col gap-1" aria-label="Workspace modules">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../customers/Customers.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center justify-between px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="../tasks/Tasks.html" class="flex items-center justify-between px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">Tasks</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../ai-assistant/AIAssistant.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:text-on-sidebar hover:bg-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">AI Assistant</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-primary border border-primary/30 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-3 border-t border-border">
+        <div class="flex items-center gap-3 p-2 rounded hover:bg-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-label text-label-lg shrink-0">
+            AM
+          </div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Alex Mercer</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Founder &amp; CEO</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">unfold_more</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Navigation Bar (Exact Shell Parity) -->
+      <header class="sticky top-0 z-30 h-16 bg-background border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-2 rounded bg-surface border border-border text-on-surface hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-text-secondary font-label text-label-sm">
+              <span>Workspace</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="text-primary">Settings</span>
+            </nav>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-background">Settings</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Global Search -->
+          <div class="relative hidden md:block w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search customers, orders, tasks..." aria-label="Global search" class="w-full pl-9 pr-12 py-2 rounded bg-surface border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-mono text-mono-sm absolute right-2.5 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+
+          <!-- Notification Bell + Dropdown -->
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-border text-on-surface hover:bg-surface-elevated hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+
+            <div id="notif-panel" hidden class="absolute right-0 mt-2 w-80 bg-surface-elevated border border-border rounded-lg shadow-xl p-4 z-50">
+              <div class="flex items-center justify-between pb-3 border-b border-border">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-elevated">Notifications</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-primary font-label text-label-sm">3 new</span>
+              </div>
+              <ul class="divide-y divide-border mt-2">
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-success mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">Order #ORD-8492 paid ($1,480.00)</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">8 minutes ago</p>
+                  </div>
+                </li>
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">AI Assistant flagged 2 renewal leads</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">42 minutes ago</p>
+                  </div>
+                </li>
+                <li class="py-2.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-warning mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-elevated">Q4 Tax Prep task due tomorrow</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">2 hours ago</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Avatar & Profile Dropdown -->
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-label="Account menu" aria-expanded="false" class="flex items-center gap-2 p-1 pr-2 rounded-full bg-surface border border-border hover:border-primary/50 transition-colors duration-state-change ease-state-change">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AM</div>
+              <span class="material-symbols-outlined text-[18px] text-text-secondary hidden sm:inline-block" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" hidden class="absolute right-0 mt-2 w-52 bg-surface-elevated border border-border rounded-lg shadow-xl py-1.5 z-50">
+              <div class="px-3.5 py-2 border-b border-border">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Alex Mercer</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">alex@northstar.io</p>
+              </div>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-on-surface-elevated hover:bg-surface">Personal Profile</a>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-on-surface-elevated hover:bg-surface">Account Settings</a>
+              <div class="border-t border-border my-1"></div>
+              <a href="#" class="block px-3.5 py-2 text-body-md text-danger hover:bg-surface">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Save Success Toast -->
+      <div id="save-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-elevated border border-success/40 shadow-xl text-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+        <span id="save-toast-msg" data-design-text-token="label-md" class="font-label text-label-md">Changes saved successfully.</span>
+      </div>
+
+      <!-- Main Settings Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-2xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- 1. PAGE HEADER -->
+        <section aria-label="Settings Header" class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Settings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">Manage your workspace, account preferences and application configuration.</p>
+        </section>
+
+        <!-- Mobile Settings Section Selector -->
+        <div class="md:hidden">
+          <label for="mobile-settings-select" class="sr-only">Choose settings section</label>
+          <select id="mobile-settings-select" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-border text-on-surface font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="profile">Profile</option>
+            <option value="business">Business Information</option>
+            <option value="team">Team &amp; Members</option>
+            <option value="notifications">Notifications</option>
+            <option value="security">Security</option>
+            <option value="integrations">Integrations</option>
+            <option value="billing">Billing &amp; Subscription</option>
+            <option value="appearance">Appearance</option>
+          </select>
+        </div>
+
+        <!-- Settings Split Layout -->
+        <div class="flex flex-col md:flex-row gap-gutter-xl items-start">
+
+          <!-- 2. SETTINGS NAVIGATION (Desktop & Tablet Vertical Nav) -->
+          <nav aria-label="Settings sections" class="hidden md:flex flex-col gap-1 w-56 lg:w-64 bg-surface border border-border rounded-xl p-2 shrink-0">
+            <button type="button" data-section="profile" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-primary border border-primary/30 font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg">Profile</span>
+            </button>
+            <button type="button" data-section="business" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">business</span>
+              <span data-design-text-token="label-lg">Business Information</span>
+            </button>
+            <button type="button" data-section="team" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Team &amp; Members</span>
+            </button>
+            <button type="button" data-section="notifications" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </button>
+            <button type="button" data-section="security" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="label-lg">Security</span>
+            </button>
+            <button type="button" data-section="integrations" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">extension</span>
+              <span data-design-text-token="label-lg">Integrations</span>
+            </button>
+            <button type="button" data-section="billing" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">credit_card</span>
+              <span data-design-text-token="label-lg">Billing &amp; Subscription</span>
+            </button>
+            <button type="button" data-section="appearance" class="settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">palette</span>
+              <span data-design-text-token="label-lg">Appearance</span>
+            </button>
+          </nav>
+
+          <!-- Settings Panels Container -->
+          <div class="flex-1 min-w-0 w-full">
+
+            <!-- 3. PROFILE SETTINGS -->
+            <section id="panel-profile" class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-6">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Profile Settings</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Update your personal details and how you appear across BusinessFlow AI.</p>
+              </div>
+
+              <!-- Profile Avatar -->
+              <div class="flex flex-wrap items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-headline text-headline-md shrink-0">AM</div>
+                <div class="flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" class="px-3.5 py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-primary/50 font-label text-label-md transition-colors">Change Avatar</button>
+                    <button type="button" class="px-3.5 py-2 rounded text-text-secondary hover:text-danger font-label text-label-md transition-colors">Remove</button>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">JPG, PNG or WebP. Max size 2 MB.</p>
+                </div>
+              </div>
+
+              <form class="grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="return false;">
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</label>
+                  <input id="prof-name" type="text" value="Alex Mercer" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</label>
+                  <input id="prof-email" type="email" value="alex@northstar.io" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Phone number</label>
+                  <input id="prof-phone" type="tel" value="+1 (415) 890-4421" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface tabular-nums focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="prof-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Job title</label>
+                  <input id="prof-title" type="text" value="Founder &amp; CEO" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label for="prof-bio" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bio</label>
+                  <textarea id="prof-bio" rows="3" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">Leading operations, customer growth, and revenue strategy at Northstar Commerce.</textarea>
+                </div>
+                <div class="sm:col-span-2 flex justify-end pt-2 border-t border-border">
+                  <button type="button" data-save-msg="Profile settings saved." class="save-action-btn inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+                    <span data-design-text-token="label-lg">Save Changes</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 4. BUSINESS INFORMATION -->
+            <section id="panel-business" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-6">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Business Information</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Configure company identity, regional formatting, and invoicing defaults.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <div class="w-16 h-16 rounded-lg bg-surface-elevated border border-border text-primary flex items-center justify-center font-headline text-headline-md shrink-0">NC</div>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" class="px-3.5 py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-primary/50 font-label text-label-md transition-colors self-start">Upload Business Logo</button>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Recommended 256×256px SVG or PNG.</p>
+                </div>
+              </div>
+
+              <form class="grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="return false;">
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Business name</label>
+                  <input id="biz-name" type="text" value="Northstar Commerce LLC" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Business email</label>
+                  <input id="biz-email" type="email" value="billing@northstar.io" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Business phone</label>
+                  <input id="biz-phone" type="tel" value="+1 (415) 890-4000" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface tabular-nums focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-web" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Website</label>
+                  <input id="biz-web" type="url" value="https://northstar.io" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-industry" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Industry</label>
+                  <select id="biz-industry" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <option selected>SaaS &amp; Enterprise Software</option>
+                    <option>E-Commerce &amp; Retail</option>
+                    <option>Consulting &amp; Professional Services</option>
+                    <option>Fintech &amp; Financial Services</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-country" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Country</label>
+                  <select id="biz-country" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <option selected>United States</option>
+                    <option>United Kingdom</option>
+                    <option>Canada</option>
+                    <option>Germany</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label for="biz-addr" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Business address</label>
+                  <input id="biz-addr" type="text" value="548 Market Street, Suite 42100, San Francisco, CA 94104" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-currency" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Currency</label>
+                  <select id="biz-currency" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <option selected>USD ($)</option>
+                    <option>EUR (€)</option>
+                    <option>GBP (£)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="biz-tz" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Time zone</label>
+                  <select id="biz-tz" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <option selected>America/Los_Angeles (UTC-08:00)</option>
+                    <option>America/New_York (UTC-05:00)</option>
+                    <option>Europe/London (UTC+00:00)</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2 flex justify-end pt-2 border-t border-border">
+                  <button type="button" data-save-msg="Business information updated." class="save-action-btn inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+                    <span data-design-text-token="label-lg">Save Business Information</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 5. TEAM & MEMBERS -->
+            <section id="panel-team" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2.5">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Team &amp; Members</h2>
+                    <span id="team-count-badge" data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-elevated border border-border text-text-secondary font-label text-label-sm tabular-nums">5 members</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Manage workspace access, roles, and pending invitations.</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button id="toggle-empty-team-btn" type="button" class="px-3 py-2 rounded bg-background border border-border text-text-secondary hover:text-on-surface font-label text-label-sm transition-colors">Preview Empty State</button>
+                  <button id="open-invite-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                    <span data-design-text-token="label-md">Invite Member</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Team Table -->
+              <div id="team-table-wrap" class="overflow-x-auto border border-border rounded-lg">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-elevated border-b border-border text-text-secondary font-label text-label-sm">
+                      <th class="py-3 px-4">Member</th>
+                      <th class="py-3 px-4">Role</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4">Last active</th>
+                      <th class="py-3 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="team-tbody" class="divide-y divide-border text-body-sm">
+                    <tr class="hover:bg-surface-elevated/40">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-sm shrink-0">AM</div>
+                          <div>
+                            <p class="font-label text-label-md text-on-surface">Alex Mercer</p>
+                            <p class="text-text-secondary">alex@northstar.io</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">Owner</span></td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="py-3.5 px-4 text-text-secondary tabular-nums">Just now</td>
+                      <td class="py-3.5 px-4 text-right text-text-secondary">—</td>
+                    </tr>
+                    <tr class="hover:bg-surface-elevated/40">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-label text-label-sm shrink-0">ER</div>
+                          <div>
+                            <p class="font-label text-label-md text-on-surface">Elena Rostova</p>
+                            <p class="text-text-secondary">elena@northstar.io</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-surface-elevated border border-border text-on-surface font-label text-label-sm">Admin</span></td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="py-3.5 px-4 text-text-secondary tabular-nums">14m ago</td>
+                      <td class="py-3.5 px-4 text-right"><button type="button" class="remove-member-btn text-text-secondary hover:text-danger font-label text-label-sm">Remove</button></td>
+                    </tr>
+                    <tr class="hover:bg-surface-elevated/40">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-8 h-8 rounded-full bg-surface-elevated border border-border text-on-surface flex items-center justify-center font-label text-label-sm shrink-0">MV</div>
+                          <div>
+                            <p class="font-label text-label-md text-on-surface">Marcus Vance</p>
+                            <p class="text-text-secondary">marcus@northstar.io</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-surface-elevated border border-border text-on-surface font-label text-label-sm">Manager</span></td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="py-3.5 px-4 text-text-secondary tabular-nums">2h ago</td>
+                      <td class="py-3.5 px-4 text-right"><button type="button" class="remove-member-btn text-text-secondary hover:text-danger font-label text-label-sm">Remove</button></td>
+                    </tr>
+                    <tr class="hover:bg-surface-elevated/40">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-8 h-8 rounded-full bg-surface-elevated border border-border text-on-surface flex items-center justify-center font-label text-label-sm shrink-0">PN</div>
+                          <div>
+                            <p class="font-label text-label-md text-on-surface">Priya Nair</p>
+                            <p class="text-text-secondary">priya@northstar.io</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-label text-label-sm">Member</span></td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="py-3.5 px-4 text-text-secondary tabular-nums">Yesterday</td>
+                      <td class="py-3.5 px-4 text-right"><button type="button" class="remove-member-btn text-text-secondary hover:text-danger font-label text-label-sm">Remove</button></td>
+                    </tr>
+                    <tr class="hover:bg-surface-elevated/40">
+                      <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-8 h-8 rounded-full bg-warning-container text-warning flex items-center justify-center font-label text-label-sm shrink-0">DK</div>
+                          <div>
+                            <p class="font-label text-label-md text-on-surface">David Kim</p>
+                            <p class="text-text-secondary">david@northstar.io</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-label text-label-sm">Member</span></td>
+                      <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Invited</span></td>
+                      <td class="py-3.5 px-4 text-text-secondary tabular-nums">Pending</td>
+                      <td class="py-3.5 px-4 text-right"><button type="button" class="remove-member-btn text-text-secondary hover:text-danger font-label text-label-sm">Revoke</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty Team State -->
+              <div id="team-empty-state" hidden class="py-10 px-6 border border-dashed border-border rounded-lg flex flex-col items-center justify-center text-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-surface-elevated border border-border flex items-center justify-center text-text-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group_add</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No team members yet</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Invite colleagues to collaborate on orders, customers, and tasks.</p>
+                </div>
+                <button type="button" id="empty-invite-btn" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Invite Member</button>
+              </div>
+            </section>
+
+            <!-- 6. NOTIFICATION SETTINGS -->
+            <section id="panel-notifications" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Notification Preferences</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Choose which business events and AI summaries trigger alerts.</p>
+              </div>
+
+              <div class="divide-y divide-border">
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email notifications</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Receive important account and billing updates via email.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Order updates</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Alerts for new orders, payment confirmations, and cancellations.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">New customer notifications</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Notify when a new customer signs up or converts from a lead.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Task reminders</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Daily digest of upcoming due dates and assigned tasks.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Team activity</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Updates when teammates comment on tasks or update records.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" class="toggle-switch w-11 h-6 rounded-full bg-border p-0.5 flex items-center justify-start transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-text-secondary"></span></button>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">AI-generated insights</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Proactive anomaly detection and revenue opportunity alerts.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Weekly business reports</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Executive summary delivered every Monday at 8:00 AM.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-3 border-t border-border">
+                <button type="button" data-save-msg="Notification preferences saved." class="save-action-btn px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-lg transition-colors">Save Preferences</button>
+              </div>
+            </section>
+
+            <!-- 7. SECURITY SETTINGS -->
+            <section id="panel-security" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-6">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Security</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Protect your account with strong credentials, 2FA, and session controls.</p>
+              </div>
+
+              <!-- Change Password -->
+              <form class="flex flex-col gap-4 pb-6 border-b border-border" onsubmit="return false;">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Change password</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="sec-cur-pw" class="font-label text-label-md text-on-surface">Current password</label>
+                    <input id="sec-cur-pw" type="password" placeholder="••••••••" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="sec-new-pw" class="font-label text-label-md text-on-surface">New password</label>
+                    <input id="sec-new-pw" type="password" placeholder="Min. 8 characters" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="sec-conf-pw" class="font-label text-label-md text-on-surface">Confirm new password</label>
+                    <input id="sec-conf-pw" type="password" placeholder="Repeat new password" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                </div>
+                <p id="pw-validation-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Use at least 8 characters including a number and uppercase letter.</p>
+                <div class="flex justify-end">
+                  <button id="update-pw-btn" type="button" class="px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors">Update Password</button>
+                </div>
+              </form>
+
+              <!-- Two-Factor Authentication -->
+              <div class="flex items-center justify-between gap-4 pb-6 border-b border-border">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Two-factor authentication</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Enabled</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Require a verification code from your authenticator app on sign-in.</p>
+                </div>
+                <button type="button" role="switch" aria-checked="true" class="toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+              </div>
+
+              <!-- Active Sessions & Recent Login Activity -->
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Active sessions &amp; recent logins</h3>
+                  <button type="button" data-save-msg="Signed out from all other devices." class="save-action-btn px-3.5 py-2 rounded bg-danger-container text-on-danger-container border border-danger/30 hover:bg-danger/20 font-label text-label-sm transition-colors">Sign out from all devices</button>
+                </div>
+                <div class="divide-y divide-border border border-border rounded-lg bg-background">
+                  <div class="p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">laptop_mac</span>
+                      <div>
+                        <p class="font-label text-label-md text-on-surface">MacBook Pro · Chrome 131</p>
+                        <p class="font-body text-body-sm text-text-secondary tabular-nums">San Francisco, CA · IP 192.168.42.18</p>
+                      </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Current session</span>
+                  </div>
+                  <div class="p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">smartphone</span>
+                      <div>
+                        <p class="font-label text-label-md text-on-surface">iPhone 16 Pro · Safari Mobile</p>
+                        <p class="font-body text-body-sm text-text-secondary tabular-nums">San Francisco, CA · Dec 22, 2026 at 6:41 PM</p>
+                      </div>
+                    </div>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums">2 hours ago</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. INTEGRATIONS -->
+            <section id="panel-integrations" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Integrations</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Connect your communication, calendar, and payment tools.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Google Workspace -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspaces</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">Google Workspace</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Sync directory users, SSO, and Drive documents.</p>
+                  <button type="button" data-service="Google Workspace" class="int-toggle-btn w-full py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-danger/50 font-label text-label-md transition-colors">Disconnect</button>
+                </div>
+
+                <!-- Gmail -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-secondary-container text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">Gmail</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Log customer email threads directly into CRM profiles.</p>
+                  <button type="button" data-service="Gmail" class="int-toggle-btn w-full py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-danger/50 font-label text-label-md transition-colors">Disconnect</button>
+                </div>
+
+                <!-- Google Calendar -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-surface-elevated text-text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">Google Calendar</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm">Not connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Two-way sync for task deadlines and client meetings.</p>
+                  <button type="button" data-service="Google Calendar" class="int-toggle-btn w-full py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors">Connect</button>
+                </div>
+
+                <!-- Stripe -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">Stripe</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Real-time order payments, refunds, and revenue metrics.</p>
+                  <button type="button" data-service="Stripe" class="int-toggle-btn w-full py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-danger/50 font-label text-label-md transition-colors">Disconnect</button>
+                </div>
+
+                <!-- Slack -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-secondary-container text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">Slack</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Send order alerts and AI summaries to team channels.</p>
+                  <button type="button" data-service="Slack" class="int-toggle-btn w-full py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-danger/50 font-label text-label-md transition-colors">Disconnect</button>
+                </div>
+
+                <!-- WhatsApp Business -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-surface-elevated text-text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">WhatsApp Business</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm">Not connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Automated order status updates and customer support.</p>
+                  <button type="button" data-service="WhatsApp Business" class="int-toggle-btn w-full py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors">Connect</button>
+                </div>
+
+                <!-- Microsoft Teams -->
+                <div class="integration-card p-4 rounded-lg bg-background border border-border flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-surface-elevated text-text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span></div>
+                      <div>
+                        <h3 class="font-title text-title-md text-on-surface">Microsoft Teams</h3>
+                        <span class="int-status inline-block px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm">Not connected</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary">Collaborate on tasks and share weekly reports in Teams.</p>
+                  <button type="button" data-service="Microsoft Teams" class="int-toggle-btn w-full py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors">Connect</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9. BILLING & SUBSCRIPTION -->
+            <section id="panel-billing" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-6">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Billing &amp; Subscription</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Manage your plan, usage limits, and payment invoices.</p>
+              </div>
+
+              <!-- Current Plan Card -->
+              <div class="p-5 rounded-lg bg-background border border-primary/30 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-headline text-headline-md text-on-surface">Professional Plan</span>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-container text-primary font-label text-label-sm">Active</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-secondary tabular-nums"><span class="text-primary font-label text-label-lg">$29/month</span> · Next billing date: Jan 23, 2027</p>
+                </div>
+                <button type="button" data-save-msg="Plan upgrade options opened." class="save-action-btn px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors">Upgrade Plan</button>
+              </div>
+
+              <!-- Usage Statistics -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg bg-background border border-border flex flex-col gap-2">
+                  <div class="flex justify-between font-label text-label-sm">
+                    <span class="text-text-secondary">Team Members</span>
+                    <span class="text-on-surface tabular-nums">5 / 15</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full w-1/3 bg-primary rounded-full"></div></div>
+                </div>
+                <div class="p-4 rounded-lg bg-background border border-border flex flex-col gap-2">
+                  <div class="flex justify-between font-label text-label-sm">
+                    <span class="text-text-secondary">AI Queries</span>
+                    <span class="text-on-surface tabular-nums">1,420 / 5,000</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full w-2/5 bg-secondary rounded-full"></div></div>
+                </div>
+                <div class="p-4 rounded-lg bg-background border border-border flex flex-col gap-2">
+                  <div class="flex justify-between font-label text-label-sm">
+                    <span class="text-text-secondary">Workspace Storage</span>
+                    <span class="text-on-surface tabular-nums">18.4 / 50 GB</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full w-2/5 bg-primary rounded-full"></div></div>
+                </div>
+              </div>
+
+              <!-- Billing History Table -->
+              <div class="overflow-x-auto border border-border rounded-lg">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-elevated border-b border-border text-text-secondary font-label text-label-sm">
+                      <th class="py-3 px-4">Invoice</th>
+                      <th class="py-3 px-4">Date</th>
+                      <th class="py-3 px-4">Amount</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4 text-right">Receipt</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border text-body-sm tabular-nums">
+                    <tr>
+                      <td class="py-3 px-4 font-mono text-mono-sm text-on-surface">INV-2026-12</td>
+                      <td class="py-3 px-4 text-text-secondary">Dec 23, 2026</td>
+                      <td class="py-3 px-4 text-on-surface">$29.00</td>
+                      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span></td>
+                      <td class="py-3 px-4 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">Download</button></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono text-mono-sm text-on-surface">INV-2026-11</td>
+                      <td class="py-3 px-4 text-text-secondary">Nov 23, 2026</td>
+                      <td class="py-3 px-4 text-on-surface">$29.00</td>
+                      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span></td>
+                      <td class="py-3 px-4 text-right"><button type="button" class="text-primary hover:underline font-label text-label-sm">Download</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 10. APPEARANCE -->
+            <section id="panel-appearance" hidden class="settings-panel bg-surface border border-border rounded-xl p-5 sm:p-6 flex flex-col gap-6">
+              <div class="flex flex-col gap-1 pb-4 border-b border-border">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Appearance</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Customize interface theme, sidebar density, language, and date formatting.</p>
+              </div>
+
+              <!-- Theme Selection -->
+              <div class="flex flex-col gap-3">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Theme</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button type="button" class="theme-choice p-4 rounded-lg bg-primary-container border border-primary/40 text-left flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">dark_mode</span>
+                    <div>
+                      <p class="font-label text-label-md text-primary">Dark mode</p>
+                      <p class="font-body text-body-sm text-text-secondary">Midnight Emerald</p>
+                    </div>
+                  </button>
+                  <button type="button" class="theme-choice p-4 rounded-lg bg-background border border-border hover:border-primary/40 text-left flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">light_mode</span>
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Light mode</p>
+                      <p class="font-body text-body-sm text-text-secondary">Warm Alabaster</p>
+                    </div>
+                  </button>
+                  <button type="button" class="theme-choice p-4 rounded-lg bg-background border border-border hover:border-primary/40 text-left flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">contrast</span>
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">System default</p>
+                      <p class="font-body text-body-sm text-text-secondary">Match OS setting</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 py-3 border-y border-border">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Compact sidebar</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Reduce sidebar padding to show more workspace content.</p>
+                </div>
+                <button type="button" role="switch" aria-checked="false" class="toggle-switch w-11 h-6 rounded-full bg-border p-0.5 flex items-center justify-start transition-colors shrink-0"><span class="w-5 h-5 rounded-full bg-text-secondary"></span></button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="app-lang" class="font-label text-label-md text-on-surface">Language</label>
+                  <select id="app-lang" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <option selected>English (US)</option>
+                    <option>English (UK)</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="app-date" class="font-label text-label-md text-on-surface">Date format</label>
+                  <select id="app-date" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface tabular-nums focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <option selected>MM/DD/YYYY (12/23/2026)</option>
+                    <option>DD/MM/YYYY (23/12/2026)</option>
+                    <option>YYYY-MM-DD (2026-12-23)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-2 border-t border-border">
+                <button type="button" data-save-msg="Appearance preferences saved." class="save-action-btn px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-lg transition-colors">Save Appearance</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- INVITE TEAM MEMBER MODAL -->
+  <div id="invite-modal" hidden role="dialog" aria-modal="true" aria-labelledby="invite-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+    <div class="w-full max-w-md bg-surface-elevated border border-border rounded-xl shadow-xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between pb-3 border-b border-border">
+        <h2 id="invite-modal-title" class="font-title text-title-md text-on-surface-elevated">Invite Team Member</h2>
+        <button id="close-invite-modal" type="button" aria-label="Close modal" class="p-1 rounded text-text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <form id="invite-form" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="invite-email" class="font-label text-label-md text-on-surface">Email address</label>
+          <input id="invite-email" type="email" required placeholder="colleague@northstar.io" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="invite-role" class="font-label text-label-md text-on-surface">Role</label>
+          <select id="invite-role" class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Member" selected>Member</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="invite-msg" class="font-label text-label-md text-on-surface">Optional message</label>
+          <textarea id="invite-msg" rows="2" placeholder="Welcome to BusinessFlow AI..." class="px-3.5 py-2.5 rounded bg-background border border-border text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button id="cancel-invite-btn" type="button" class="px-4 py-2 rounded bg-surface border border-border text-on-surface font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Send Invitation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DISCONNECT INTEGRATION CONFIRMATION MODAL -->
+  <div id="disconnect-modal" hidden role="dialog" aria-modal="true" aria-labelledby="disconnect-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+    <div class="w-full max-w-sm bg-surface-elevated border border-border rounded-xl shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">link_off</span>
+        </div>
+        <div>
+          <h2 id="disconnect-modal-title" class="font-title text-title-md text-on-surface-elevated">Disconnect Integration?</h2>
+          <p id="disconnect-modal-desc" class="font-body text-body-sm text-text-secondary">Are you sure you want to disconnect this service?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="cancel-disconnect-btn" type="button" class="px-4 py-2 rounded bg-surface border border-border text-on-surface font-label text-label-md">Cancel</button>
+        <button id="confirm-disconnect-btn" type="button" class="px-4 py-2 rounded bg-danger text-on-danger font-label text-label-md">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Sidebar Toggle
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+
+      // Navbar Dropdowns
+      const notifBtn = document.getElementById('notif-btn');
+      const notifPanel = document.getElementById('notif-panel');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+      notifBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const show = notifPanel.hidden;
+        notifPanel.hidden = !show;
+        notifBtn.setAttribute('aria-expanded', String(show));
+        profileMenu.hidden = true;
+      });
+      profileBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const show = profileMenu.hidden;
+        profileMenu.hidden = !show;
+        profileBtn.setAttribute('aria-expanded', String(show));
+        notifPanel.hidden = true;
+      });
+      document.addEventListener('click', function () {
+        notifPanel.hidden = true;
+        profileMenu.hidden = true;
+      });
+
+      // Toast helper
+      const toast = document.getElementById('save-toast');
+      const toastMsg = document.getElementById('save-toast-msg');
+      let toastTimer;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+      }
+
+      document.querySelectorAll('.save-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          setTimeout(function () {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+            showToast(btn.getAttribute('data-save-msg') || 'Changes saved.');
+          }, 450);
+        });
+      });
+
+      // Settings Section Switching
+      const navBtns = document.querySelectorAll('.settings-nav-btn');
+      const panels = document.querySelectorAll('.settings-panel');
+      const mobileSelect = document.getElementById('mobile-settings-select');
+
+      function activateSection(sec) {
+        panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + sec; });
+        navBtns.forEach(function (b) {
+          const active = b.getAttribute('data-section') === sec;
+          b.className = active
+            ? 'settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-primary border border-primary/30 font-label text-label-lg text-left transition-colors'
+            : 'settings-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg text-left transition-colors';
+        });
+        if (mobileSelect.value !== sec) mobileSelect.value = sec;
+      }
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { activateSection(btn.getAttribute('data-section')); });
+      });
+      mobileSelect.addEventListener('change', function () { activateSection(mobileSelect.value); });
+
+      // Toggle Switches
+      document.querySelectorAll('.toggle-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const on = sw.getAttribute('aria-checked') === 'true';
+          const next = !on;
+          sw.setAttribute('aria-checked', String(next));
+          sw.className = next
+            ? 'toggle-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors shrink-0'
+            : 'toggle-switch w-11 h-6 rounded-full bg-border p-0.5 flex items-center justify-start transition-colors shrink-0';
+          const knob = sw.querySelector('span');
+          knob.className = next ? 'w-5 h-5 rounded-full bg-on-primary' : 'w-5 h-5 rounded-full bg-text-secondary';
+        });
+      });
+
+      // Password Validation
+      const updatePwBtn = document.getElementById('update-pw-btn');
+      const newPw = document.getElementById('sec-new-pw');
+      const confPw = document.getElementById('sec-conf-pw');
+      const pwMsg = document.getElementById('pw-validation-msg');
+      updatePwBtn.addEventListener('click', function () {
+        if (newPw.value.length < 8) {
+          pwMsg.textContent = 'Password must be at least 8 characters long.';
+          pwMsg.className = 'font-body text-body-sm text-danger';
+        } else if (newPw.value !== confPw.value) {
+          pwMsg.textContent = 'New password and confirmation do not match.';
+          pwMsg.className = 'font-body text-body-sm text-danger';
+        } else {
+          pwMsg.textContent = 'Password meets all security requirements.';
+          pwMsg.className = 'font-body text-body-sm text-success';
+          showToast('Password updated successfully.');
+        }
+      });
+
+      // Team Empty State & Invite Modal
+      const teamTableWrap = document.getElementById('team-table-wrap');
+      const teamEmptyState = document.getElementById('team-empty-state');
+      const toggleEmptyTeamBtn = document.getElementById('toggle-empty-team-btn');
+      const inviteModal = document.getElementById('invite-modal');
+      const inviteForm = document.getElementById('invite-form');
+      const teamTbody = document.getElementById('team-tbody');
+
+      toggleEmptyTeamBtn.addEventListener('click', function () {
+        const showEmpty = !teamEmptyState.hidden;
+        teamEmptyState.hidden = showEmpty;
+        teamTableWrap.hidden = !showEmpty;
+        toggleEmptyTeamBtn.textContent = showEmpty ? 'Preview Empty State' : 'Show Team Table';
+      });
+
+      function openInvite() { inviteModal.hidden = false; }
+      function closeInvite() { inviteModal.hidden = true; }
+      document.getElementById('open-invite-modal-btn').addEventListener('click', openInvite);
+      document.getElementById('empty-invite-btn').addEventListener('click', openInvite);
+      document.getElementById('close-invite-modal').addEventListener('click', closeInvite);
+      document.getElementById('cancel-invite-btn').addEventListener('click', closeInvite);
+
+      inviteForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('invite-email').value.trim();
+        const role = document.getElementById('invite-role').value;
+        if (!email) return;
+        const initials = email.slice(0, 2).toUpperCase();
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-elevated/40';
+        tr.innerHTML =
+          '<td class="py-3.5 px-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-warning-container text-warning flex items-center justify-center font-label text-label-sm shrink-0"></div><div><p class="font-label text-label-md text-on-surface"></p><p class="text-text-secondary"></p></div></div></td>' +
+          '<td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-surface-elevated border border-border text-text-secondary font-label text-label-sm"></span></td>' +
+          '<td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Invited</span></td>' +
+          '<td class="py-3.5 px-4 text-text-secondary tabular-nums">Pending</td>' +
+          '<td class="py-3.5 px-4 text-right"><button type="button" class="remove-member-btn text-text-secondary hover:text-danger font-label text-label-sm">Revoke</button></td>';
+        tr.querySelector('.rounded-full').textContent = initials;
+        tr.querySelector('p.font-label').textContent = email.split('@')[0];
+        tr.querySelector('p.text-text-secondary').textContent = email;
+        tr.querySelectorAll('td span')[0].textContent = role;
+        teamTbody.appendChild(tr);
+        teamEmptyState.hidden = true;
+        teamTableWrap.hidden = false;
+        closeInvite();
+        inviteForm.reset();
+        showToast('Invitation sent to ' + email);
+      });
+
+      // Integration Disconnect Confirmation
+      const disconnectModal = document.getElementById('disconnect-modal');
+      const disconnectDesc = document.getElementById('disconnect-modal-desc');
+      let pendingCardBtn = null;
+
+      document.querySelectorAll('.int-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.integration-card');
+          const statusEl = card.querySelector('.int-status');
+          const service = btn.getAttribute('data-service');
+          if (btn.textContent.trim() === 'Disconnect') {
+            pendingCardBtn = btn;
+            disconnectDesc.textContent = 'Are you sure you want to disconnect ' + service + '?';
+            disconnectModal.hidden = false;
+          } else {
+            statusEl.textContent = 'Connected';
+            statusEl.className = 'int-status inline-block px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+            btn.textContent = 'Disconnect';
+            btn.className = 'int-toggle-btn w-full py-2 rounded bg-surface-elevated border border-border text-on-surface hover:border-danger/50 font-label text-label-md transition-colors';
+            showToast(service + ' connected.');
+          }
+        });
+      });
+
+      document.getElementById('cancel-disconnect-btn').addEventListener('click', function () {
+        disconnectModal.hidden = true;
+        pendingCardBtn = null;
+      });
+      document.getElementById('confirm-disconnect-btn').addEventListener('click', function () {
+        if (pendingCardBtn) {
+          const card = pendingCardBtn.closest('.integration-card');
+          const statusEl = card.querySelector('.int-status');
+          const service = pendingCardBtn.getAttribute('data-service');
+          statusEl.textContent = 'Not connected';
+          statusEl.className = 'int-status inline-block px-2 py-0.5 rounded-full bg-surface-elevated text-text-secondary font-label text-label-sm';
+          pendingCardBtn.textContent = 'Connect';
+          pendingCardBtn.className = 'int-toggle-btn w-full py-2 rounded bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md transition-colors';
+          showToast(service + ' disconnected.');
+        }
+        disconnectModal.hidden = true;
+        pendingCardBtn = null;
+      });
+    })();
+  </script>
+
+
+</body></html>

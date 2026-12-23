@@ -1,0 +1,6 @@
+{
+  "name": "BusinessFlow AI",
+  "description": "AI-powered business intelligence dashboard with CRM, order management, task Kanban, analytics, and Gemini business assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
